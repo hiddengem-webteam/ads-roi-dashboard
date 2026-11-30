@@ -1,5 +1,5 @@
 {
- "run_date": "2026-11-23",
+ "run_date": "2026-11-30",
  "source": "HiddenGem AI Supabase (ahpzvyhrnvzetpygujws): tenants join meta_client_assignments; counts from meta_capi_ledger.sent_at",
  "rows": [
   {
@@ -16,11 +16,11 @@
    "name": "Arca Boutique Hotel",
    "pixel_id": "691002320103417",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-21 00:31:05",
-   "capi_sent_28d": 8,
-   "capi_sent_7d": 8,
+   "capi_last_sent_at": "2026-11-26 04:31:02",
+   "capi_sent_28d": 10,
+   "capi_sent_7d": 2,
    "capi_first_sent": "2026-11-18 15:10:12",
-   "capi_sent_total": 8
+   "capi_sent_total": 10
   },
   {
    "name": "Asheville River Cabins",
@@ -36,18 +36,18 @@
    "name": "Away2PA",
    "pixel_id": "772693422494226",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-23 04:30:54",
-   "capi_sent_28d": 48,
-   "capi_sent_7d": 13,
+   "capi_last_sent_at": "2026-11-27 20:31:12",
+   "capi_sent_28d": 51,
+   "capi_sent_7d": 9,
    "capi_first_sent": "2026-09-29 20:30:58",
-   "capi_sent_total": 84
+   "capi_sent_total": 93
   },
   {
    "name": "Awayframes",
    "pixel_id": "773898245792839",
    "capi_enabled": false,
    "capi_last_sent_at": "2026-10-28 08:31:08",
-   "capi_sent_28d": 3,
+   "capi_sent_28d": 0,
    "capi_sent_7d": 0,
    "capi_first_sent": "2026-10-01 04:30:36",
    "capi_sent_total": 19
@@ -56,11 +56,11 @@
    "name": "Best Texas Travel",
    "pixel_id": "4108409325970216",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-23 08:31:10",
-   "capi_sent_28d": 36,
-   "capi_sent_7d": 11,
+   "capi_last_sent_at": "2026-11-30 00:31:10",
+   "capi_sent_28d": 34,
+   "capi_sent_7d": 3,
    "capi_first_sent": "2026-09-30 00:31:18",
-   "capi_sent_total": 63
+   "capi_sent_total": 66
   },
   {
    "name": "Bison Ridge Retreat",
@@ -76,21 +76,11 @@
    "name": "Cabin Collective",
    "pixel_id": "1654110122884436",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-23 04:31:07",
-   "capi_sent_28d": 14,
-   "capi_sent_7d": 14,
+   "capi_last_sent_at": "2026-11-29 00:31:14",
+   "capi_sent_28d": 20,
+   "capi_sent_7d": 6,
    "capi_first_sent": "2026-11-16 16:30:49",
-   "capi_sent_total": 14
-  },
-  {
-   "name": "Canopy at Moody Moon Ridge",
-   "pixel_id": "861460105842405",
-   "capi_enabled": true,
-   "capi_last_sent_at": null,
-   "capi_sent_28d": 0,
-   "capi_sent_7d": 0,
-   "capi_first_sent": null,
-   "capi_sent_total": 0
+   "capi_sent_total": 20
   },
   {
    "name": "Columbia Gorge Getaways",
@@ -117,8 +107,8 @@
    "pixel_id": "876508505381758",
    "capi_enabled": true,
    "capi_last_sent_at": "2026-11-22 04:31:05",
-   "capi_sent_28d": 18,
-   "capi_sent_7d": 5,
+   "capi_sent_28d": 17,
+   "capi_sent_7d": 0,
    "capi_first_sent": "2026-09-30 08:30:50",
    "capi_sent_total": 36
   },
@@ -126,11 +116,11 @@
    "name": "Evergreen Cabins",
    "pixel_id": "1474685406530880",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-21 00:31:17",
-   "capi_sent_28d": 31,
-   "capi_sent_7d": 5,
+   "capi_last_sent_at": "2026-11-25 00:30:56",
+   "capi_sent_28d": 23,
+   "capi_sent_7d": 1,
    "capi_first_sent": "2026-09-30 00:31:03",
-   "capi_sent_total": 67
+   "capi_sent_total": 68
   },
   {
    "name": "FLOHOM",
@@ -146,11 +136,11 @@
    "name": "Glasscombe",
    "pixel_id": "1369498611461163",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-21 16:31:00",
+   "capi_last_sent_at": "2026-11-27 16:30:59",
    "capi_sent_28d": 21,
-   "capi_sent_7d": 7,
+   "capi_sent_7d": 2,
    "capi_first_sent": "2026-10-16 00:30:44",
-   "capi_sent_total": 26
+   "capi_sent_total": 28
   },
   {
    "name": "Gooseberry Lodges",
@@ -166,41 +156,31 @@
    "name": "Green Springs Inn",
    "pixel_id": "1098954801239133",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-23 08:31:14",
-   "capi_sent_28d": 84,
-   "capi_sent_7d": 17,
+   "capi_last_sent_at": "2026-11-30 08:31:16",
+   "capi_sent_28d": 92,
+   "capi_sent_7d": 28,
    "capi_first_sent": "2026-09-29 04:31:10",
-   "capi_sent_total": 165
+   "capi_sent_total": 193
   },
   {
    "name": "Hiawassee Glamping",
    "pixel_id": "1149628220675980",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-15 20:31:07",
-   "capi_sent_28d": 11,
-   "capi_sent_7d": 0,
+   "capi_last_sent_at": "2026-11-28 04:31:05",
+   "capi_sent_28d": 8,
+   "capi_sent_7d": 3,
    "capi_first_sent": "2026-09-30 20:31:09",
-   "capi_sent_total": 37
-  },
-  {
-   "name": "Hillside Amble",
-   "pixel_id": "3974998432746513",
-   "capi_enabled": false,
-   "capi_last_sent_at": "2026-08-11 04:30:45",
-   "capi_sent_28d": 0,
-   "capi_sent_7d": 0,
-   "capi_first_sent": null,
-   "capi_sent_total": 0
+   "capi_sent_total": 40
   },
   {
    "name": "Home Base",
    "pixel_id": "1467511861488785",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-22 16:31:13",
-   "capi_sent_28d": 75,
-   "capi_sent_7d": 13,
+   "capi_last_sent_at": "2026-11-30 08:31:13",
+   "capi_sent_28d": 64,
+   "capi_sent_7d": 16,
    "capi_first_sent": "2026-09-30 20:31:08",
-   "capi_sent_total": 177
+   "capi_sent_total": 193
   },
   {
    "name": "Inspired Retreats",
@@ -216,21 +196,21 @@
    "name": "Little River Landing",
    "pixel_id": "1816709606431185",
    "capi_enabled": false,
-   "capi_last_sent_at": "2026-09-30 16:31:02",
-   "capi_sent_28d": 0,
-   "capi_sent_7d": 0,
+   "capi_last_sent_at": "2026-11-25 15:02:50",
+   "capi_sent_28d": 4,
+   "capi_sent_7d": 4,
    "capi_first_sent": "2026-09-30 16:31:02",
-   "capi_sent_total": 1
+   "capi_sent_total": 5
   },
   {
    "name": "Myrinn",
    "pixel_id": "1943632852972363",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-22 00:30:52",
-   "capi_sent_28d": 5,
+   "capi_last_sent_at": "2026-11-25 16:31:03",
+   "capi_sent_28d": 4,
    "capi_sent_7d": 1,
    "capi_first_sent": "2026-09-30 00:31:08",
-   "capi_sent_total": 11
+   "capi_sent_total": 12
   },
   {
    "name": "Nature Nooks",
@@ -246,21 +226,21 @@
    "name": "Nine Pines Retreats",
    "pixel_id": "4120815361560941",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-21 20:31:01",
-   "capi_sent_28d": 5,
+   "capi_last_sent_at": "2026-11-29 20:31:15",
+   "capi_sent_28d": 10,
    "capi_sent_7d": 5,
    "capi_first_sent": "2026-11-19 20:30:48",
-   "capi_sent_total": 5
+   "capi_sent_total": 10
   },
   {
    "name": "North Star Resort & Lodge",
    "pixel_id": "3440147309499983",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-17 04:30:51",
-   "capi_sent_28d": 38,
-   "capi_sent_7d": 15,
+   "capi_last_sent_at": "2026-11-27 00:30:54",
+   "capi_sent_28d": 47,
+   "capi_sent_7d": 10,
    "capi_first_sent": "2026-09-29 04:31:07",
-   "capi_sent_total": 106
+   "capi_sent_total": 116
   },
   {
    "name": "Oak & Ember",
@@ -287,8 +267,8 @@
    "pixel_id": "1188475652520634",
    "capi_enabled": true,
    "capi_last_sent_at": "2026-11-21 20:30:53",
-   "capi_sent_28d": 10,
-   "capi_sent_7d": 1,
+   "capi_sent_28d": 7,
+   "capi_sent_7d": 0,
    "capi_first_sent": "2026-10-04 00:30:43",
    "capi_sent_total": 14
   },
@@ -296,39 +276,39 @@
    "name": "Ponderosa Pines Resort",
    "pixel_id": "1293211539656211",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-23 00:31:00",
-   "capi_sent_28d": 13,
-   "capi_sent_7d": 3,
+   "capi_last_sent_at": "2026-11-29 20:31:08",
+   "capi_sent_28d": 14,
+   "capi_sent_7d": 4,
    "capi_first_sent": "2026-10-23 04:30:41",
-   "capi_sent_total": 17
+   "capi_sent_total": 21
   },
   {
    "name": "Raven Rock Mountain",
    "pixel_id": "1359649962298380",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-21 20:31:13",
-   "capi_sent_28d": 12,
-   "capi_sent_7d": 3,
+   "capi_last_sent_at": "2026-11-29 16:31:25",
+   "capi_sent_28d": 10,
+   "capi_sent_7d": 4,
    "capi_first_sent": "2026-10-02 20:31:04",
-   "capi_sent_total": 34
+   "capi_sent_total": 38
   },
   {
    "name": "Red White & Blue Views",
    "pixel_id": "1625871301864243",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-14 00:30:49",
+   "capi_last_sent_at": "2026-11-23 16:30:57",
    "capi_sent_28d": 11,
-   "capi_sent_7d": 0,
+   "capi_sent_7d": 1,
    "capi_first_sent": "2026-10-02 20:31:05",
-   "capi_sent_total": 19
+   "capi_sent_total": 20
   },
   {
    "name": "Ridge & Falls",
    "pixel_id": "1332286819018269",
-   "capi_enabled": true,
+   "capi_enabled": false,
    "capi_last_sent_at": "2026-11-23 04:31:16",
-   "capi_sent_28d": 18,
-   "capi_sent_7d": 8,
+   "capi_sent_28d": 14,
+   "capi_sent_7d": 0,
    "capi_first_sent": "2026-10-02 04:30:45",
    "capi_sent_total": 27
   },
@@ -336,11 +316,11 @@
    "name": "Selah Place",
    "pixel_id": "1235173718368839",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-23 04:30:59",
-   "capi_sent_28d": 55,
-   "capi_sent_7d": 12,
+   "capi_last_sent_at": "2026-11-29 16:31:28",
+   "capi_sent_28d": 52,
+   "capi_sent_7d": 9,
    "capi_first_sent": "2026-09-29 04:30:54",
-   "capi_sent_total": 99
+   "capi_sent_total": 108
   },
   {
    "name": "Starlight Haven - Hot Springs",
@@ -387,8 +367,8 @@
    "pixel_id": "1328561309169535",
    "capi_enabled": true,
    "capi_last_sent_at": "2026-11-23 00:30:53",
-   "capi_sent_28d": 17,
-   "capi_sent_7d": 3,
+   "capi_sent_28d": 10,
+   "capi_sent_7d": 0,
    "capi_first_sent": "2026-09-29 08:30:45",
    "capi_sent_total": 39
   },
@@ -396,11 +376,11 @@
    "name": "Stay With Branch",
    "pixel_id": "1107997340818783",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-10-22 20:31:00",
-   "capi_sent_28d": 0,
-   "capi_sent_7d": 0,
+   "capi_last_sent_at": "2026-11-30 08:30:54",
+   "capi_sent_28d": 1,
+   "capi_sent_7d": 1,
    "capi_first_sent": "2026-10-04 04:30:41",
-   "capi_sent_total": 4
+   "capi_sent_total": 5
   },
   {
    "name": "StayLuxe",
@@ -416,11 +396,11 @@
    "name": "Sunapee Stays",
    "pixel_id": "471248637966769",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-23 04:31:14",
-   "capi_sent_28d": 26,
-   "capi_sent_7d": 10,
+   "capi_last_sent_at": "2026-11-30 00:31:11",
+   "capi_sent_28d": 24,
+   "capi_sent_7d": 6,
    "capi_first_sent": "2026-09-29 20:31:16",
-   "capi_sent_total": 78
+   "capi_sent_total": 84
   },
   {
    "name": "Taberg Falls",
@@ -446,16 +426,16 @@
    "name": "The Outpost",
    "pixel_id": "734783866381382",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-20 00:31:13",
-   "capi_sent_28d": 19,
-   "capi_sent_7d": 6,
+   "capi_last_sent_at": "2026-11-29 00:31:13",
+   "capi_sent_28d": 13,
+   "capi_sent_7d": 2,
    "capi_first_sent": "2026-10-23 04:30:45",
-   "capi_sent_total": 30
+   "capi_sent_total": 32
   },
   {
    "name": "The Preserve",
    "pixel_id": "541451090721842",
-   "capi_enabled": false,
+   "capi_enabled": true,
    "capi_last_sent_at": null,
    "capi_sent_28d": 0,
    "capi_sent_7d": 0,
@@ -466,11 +446,11 @@
    "name": "Three Suns Cabins",
    "pixel_id": "691977289952800",
    "capi_enabled": true,
-   "capi_last_sent_at": "2026-11-22 08:30:54",
-   "capi_sent_28d": 21,
-   "capi_sent_7d": 3,
+   "capi_last_sent_at": "2026-11-30 00:31:01",
+   "capi_sent_28d": 18,
+   "capi_sent_7d": 1,
    "capi_first_sent": "2026-09-29 20:30:53",
-   "capi_sent_total": 50
+   "capi_sent_total": 51
   },
   {
    "name": "Treetop Escapes",

@@ -90,12 +90,12 @@
   "account": "967636478877602",
   "campaign": "MoF - Lead Campaign - Retargeting Engagers"
  },
- "120249233857270419": {
+ "120249233527040419": {
   "name": "Makenna Moran",
   "actor_id": "2334144394070594",
   "created": "2026-07-31",
   "account": "967636478877602",
-  "campaign": "ToF - Giveaway Traffic Campaign"
+  "campaign": "BoF - Sales Campaign - Retargeting Website Visitors"
  },
  "120249232782520419": {
   "name": "Makenna Moran",
@@ -104,12 +104,12 @@
   "account": "967636478877602",
   "campaign": "ToF - Keyword Engagement Campaign - Southeast US"
  },
- "120249233527040419": {
+ "120249233857270419": {
   "name": "Makenna Moran",
   "actor_id": "2334144394070594",
   "created": "2026-07-31",
   "account": "967636478877602",
-  "campaign": "BoF - Sales Campaign - Retargeting Website Visitors"
+  "campaign": "ToF - Giveaway Traffic Campaign"
  },
  "120251699124950481": {
   "name": "Shawal Nazir",
@@ -237,6 +237,13 @@
   "account": "1390516335151357",
   "campaign": "ToF - Giveaway Traffic Campaign - 07/24/2026"
  },
+ "120255175388820616": {
+  "name": "John Martin",
+  "actor_id": "29033315026341043",
+  "created": "2026-11-26",
+  "account": "901138032027913",
+  "campaign": "BF - Purchase - 11/26/26"
+ },
  "120255059431250616": {
   "name": "HG - ROI Dashboard",
   "actor_id": "122105149323513093",
@@ -257,6 +264,13 @@
   "created": "2026-07-31",
   "account": "901138032027913",
   "campaign": "ToF Keyword Engagement - 07/31/26"
+ },
+ "52628488452264": {
+  "name": "HG - ROI Dashboard",
+  "actor_id": "122105149323513093",
+  "created": "2026-11-26",
+  "account": "74756899",
+  "campaign": "BF - Purchase - 11/26/26"
  },
  "52626917079664": {
   "name": "HG - ROI Dashboard",
@@ -300,6 +314,13 @@
   "account": "1863632561215857",
   "campaign": "BoF - Sales Campaign - Retargeting Website Visitors"
  },
+ "120249944191410297": {
+  "name": "Makenna Moran",
+  "actor_id": "2334144394070594",
+  "created": "2026-08-13",
+  "account": "1863632561215857",
+  "campaign": "ToF - Giveaway Traffic Campaign - NC/SC/GA/TN"
+ },
  "120249941927320297": {
   "name": "Makenna Moran",
   "actor_id": "2334144394070594",
@@ -313,13 +334,6 @@
   "created": "2026-08-13",
   "account": "1863632561215857",
   "campaign": "MoF - Lead Campaign - Retargeting Engagers"
- },
- "120249944191410297": {
-  "name": "Makenna Moran",
-  "actor_id": "2334144394070594",
-  "created": "2026-08-13",
-  "account": "1863632561215857",
-  "campaign": "ToF - Giveaway Traffic Campaign - NC/SC/GA/TN"
  },
  "120253649192940153": {
   "name": "John Martin",
@@ -524,19 +538,19 @@
   "account": "827872700004659",
   "campaign": "FB Discovery Campaign - Giveaway - 06/19/26"
  },
- "6984965187091": {
-  "name": "Shawal Nazir",
-  "actor_id": "4507896559350480",
-  "created": "2026-06-12",
-  "account": "827872700004659",
-  "campaign": "BoF - Website Retargeting Campaign - 06/12/26"
- },
  "6984978941691": {
   "name": "Shawal Nazir",
   "actor_id": "4507896559350480",
   "created": "2026-06-12",
   "account": "827872700004659",
   "campaign": "MoF - Lookalike Sales Campaign - 06/12/26"
+ },
+ "6984965187091": {
+  "name": "Shawal Nazir",
+  "actor_id": "4507896559350480",
+  "created": "2026-06-12",
+  "account": "827872700004659",
+  "campaign": "BoF - Website Retargeting Campaign - 06/12/26"
  },
  "120252646909020551": {
   "name": "John Martin",
@@ -600,6 +614,20 @@
   "created": "2026-06-17",
   "account": "1530849534802936",
   "campaign": "Facebook Discovery Campaign - Giveaway - May 2026"
+ },
+ "120250984787930069": {
+  "name": "Nathan Jay Herrington",
+  "actor_id": "10163273613807724",
+  "created": "2026-11-26",
+  "account": "1275283434220508",
+  "campaign": "SP | Willow | Sales | BF50 | 11-2026"
+ },
+ "120250975031240069": {
+  "name": "Nathan Jay Herrington",
+  "actor_id": "10163273613807724",
+  "created": "2026-11-25",
+  "account": "1275283434220508",
+  "campaign": "SP | Willow | Sales | 5 Audiences | 11-2026"
  },
  "120250893168490069": {
   "name": "Nathan Jay Herrington",
@@ -733,13 +761,6 @@
   "created": "2026-06-03",
   "account": "1275283434220508",
   "campaign": "June Campaign"
- },
- "120245788320150069": {
-  "name": "Selah",
-  "actor_id": "1129950399522805",
-  "created": "2026-05-28",
-  "account": "1275283434220508",
-  "campaign": "Instagram post: Can you believe how many ways..."
  },
  "120252323123880787": {
   "name": "Makenna Moran",
@@ -958,13 +979,6 @@
   "account": "2194562394139883",
   "campaign": "MoF - Lead Campaign - Retargeting Engagers - 10/20/26"
  },
- "120250948689890670": {
-  "name": "Jennifer Inumerable-Garcia",
-  "actor_id": "10166907563959893",
-  "created": "2026-05-27",
-  "account": "2194562394139883",
-  "campaign": "Summer 2026 Promo"
- },
  "120254585223360322": {
   "name": "Charlotte Pickering",
   "actor_id": "3729121537242651",
@@ -1075,7 +1089,7 @@
   "actor_id": "10164365180812411",
   "created": "2026-10-07",
   "account": "629838998232110",
-  "campaign": "fall winter purchase 2026"
+  "campaign": "LAL winter purchase 2026"
  },
  "120256952886630405": {
   "name": "Sangeetha Ramkumar",
@@ -1125,6 +1139,13 @@
   "created": "2026-11-16",
   "account": "1003623765640520",
   "campaign": "ToF - Discovery Campaign - Giveaway - 11/13/2026"
+ },
+ "120252675673680469": {
+  "name": "John Martin",
+  "actor_id": "29033315026341043",
+  "created": "2026-11-27",
+  "account": "528888625350386",
+  "campaign": "MoF - Lead Campaign - Weddings -  11/27/26"
  },
  "120252574359740469": {
   "name": "John Martin",
@@ -1216,5 +1237,26 @@
   "created": "2026-07-20",
   "account": "528888625350386",
   "campaign": "Cl:Preserve_Ch:Meta_Obj:Lead_Tac:Retargeting_Typ:CBO_Of:EVG_CT:Standard_Notes:"
+ },
+ "120254863862290683": {
+  "name": "Nicole Araya",
+  "actor_id": "29266007376330746",
+  "created": "2026-11-25",
+  "account": "1671947624532383",
+  "campaign": "BoF - Sales Campaign - Retargeting Website Visitors - 11/25/26"
+ },
+ "120254861714680683": {
+  "name": "Nicole Araya",
+  "actor_id": "29266007376330746",
+  "created": "2026-11-25",
+  "account": "1671947624532383",
+  "campaign": "MoF - Lead Campaign - Retargeting Engagers - 11/25/26"
+ },
+ "120254861272860683": {
+  "name": "Nicole Araya",
+  "actor_id": "29266007376330746",
+  "created": "2026-11-25",
+  "account": "1671947624532383",
+  "campaign": "ToF - Giveaway Traffic Campaign - MO/TN/KY/AL - 11/25/26"
  }
 }
