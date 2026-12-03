@@ -4,8 +4,8 @@
 // means the revenue is deliberately not taken from the sheet: the page falls
 // back to the AM booking tab while still using the sheet's lead count.
 //
-// DRAFT. Not in this map yet (no November row on 2026-12-03): Flohom, Nature
-// Nooks. Arca Boutique Hotel is left out on purpose: its row reads $6,000 /
+// DRAFT. Not in this map yet: Nature Nooks (no November row).
+// Arca Boutique Hotel is left out on purpose: its row reads $6,000 /
 // 500 leads dated 27 Nov (round placeholder figures); per Shawal 2026-12-03 its
 // revenue comes from the HG AI PMS (27 bookings, $81,904.84) via the snapshot. Dunya Camp has leads (481) but no revenue
 // (ads-only). Sheet figures stand even where they include cancelled bookings
@@ -31,6 +31,11 @@ export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = 
   'Dunya Camp': { directBookingRevenue: 0, newLeads: 481 },
   // Sheet figure is pounds (Shawal 2026-12-03): GBP 15,633 x 1.3245 (November 2026
   // average ECB rate) = $20,705.69. The converter converts the tab the same way.
+  // FLOHOM's row appeared 3 Dec (afternoon): $73,286.27 / 576 leads. The revenue is
+  // Makenna's tab total incl. 12 rows the PMS records as cancelled / inquiry /
+  // expired ($11,446.35); per Shawal the PMS figure stands (0 = snapshot,
+  // 65 / $61,839.92), leads from the sheet.
+  'Flohom': { directBookingRevenue: 0, newLeads: 576 },
   'Glasscombe': { directBookingRevenue: 20705.69, newLeads: 854 },
   'Gooseberry Lodges': { directBookingRevenue: 23405, newLeads: 285 },
   'Green Springs Inn': { directBookingRevenue: 46517.8, newLeads: 288 },

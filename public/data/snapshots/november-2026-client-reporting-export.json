@@ -5,7 +5,7 @@
   "totalClients": 45,
   "totals": {
     "totalDirectBookingRevenue": 2231241.63,
-    "totalLeads": 27132
+    "totalLeads": 27251
   },
   "clients": [
     {
@@ -616,11 +616,11 @@
     {
       "clientName": "Flohom",
       "note": null,
-      "revenueSource": "dashboard-snapshot (not listed in reporting sheet)",
+      "revenueSource": "dashboard-snapshot (sheet revenue not filled)",
       "totalDirectBookings": 65,
       "totalDirectBookingRevenue": 61839.92,
-      "totalLeads": 457,
-      "leadsSource": "meta-lead-campaigns (no sheet row)",
+      "totalLeads": 576,
+      "leadsSource": "client-reporting-sheet",
       "overallMetaAdSpend": 4247.78,
       "totalBookingsAttributedToMeta": 34,
       "costPerMetaAttributedBooking": 124.93,
