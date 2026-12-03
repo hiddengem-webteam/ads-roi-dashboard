@@ -1998,6 +1998,43 @@
         "hasPMS": true,
         "hasGHL": false
       },
+      "Dunya Camp": {
+        "name": "Dunya Camp",
+        "facebookStats": {
+          "clientName": "Dunya Camp",
+          "accountName": "Dunya Camp",
+          "followers": {
+            "type": "Followers",
+            "spend": 485.21,
+            "impressions": 21635,
+            "linkClicks": 1092,
+            "leads": 1,
+            "purchases": 0,
+            "purchasesConversionValue": 0
+          },
+          "retargeting": {
+            "type": "Retargeting",
+            "spend": 247.82,
+            "impressions": 25200,
+            "linkClicks": 364,
+            "leads": 8,
+            "purchases": 0,
+            "purchasesConversionValue": 0
+          },
+          "newLeads": {
+            "type": "New Leads",
+            "spend": 247.97,
+            "impressions": 17567,
+            "linkClicks": 634,
+            "leads": 180,
+            "purchases": 0,
+            "purchasesConversionValue": 0
+          }
+        },
+        "pmsAnalysis": null,
+        "hasPMS": false,
+        "hasGHL": false
+      },
       "Endless Stays": {
         "name": "Endless Stays",
         "facebookStats": {
@@ -5347,6 +5384,43 @@
         "hasPMS": true,
         "hasGHL": false
       },
+      "The Preserve": {
+        "name": "The Preserve",
+        "facebookStats": {
+          "clientName": "The Preserve",
+          "accountName": "The Preserve",
+          "followers": {
+            "type": "Followers",
+            "spend": 3456.94,
+            "impressions": 357010,
+            "linkClicks": 15933,
+            "leads": 307,
+            "purchases": 0,
+            "purchasesConversionValue": 0
+          },
+          "retargeting": {
+            "type": "Retargeting",
+            "spend": 3261.15,
+            "impressions": 179196,
+            "linkClicks": 3225,
+            "leads": 56,
+            "purchases": 0,
+            "purchasesConversionValue": 0
+          },
+          "newLeads": {
+            "type": "New Leads",
+            "spend": 2090.91,
+            "impressions": 101149,
+            "linkClicks": 5156,
+            "leads": 898,
+            "purchases": 1,
+            "purchasesConversionValue": 1208.4
+          }
+        },
+        "pmsAnalysis": null,
+        "hasPMS": false,
+        "hasGHL": false
+      },
       "Red White & Blue Views": {
         "name": "Red White & Blue Views",
         "facebookStats": {
@@ -8608,6 +8682,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-03T17:34:25.343Z"
+    "lastProcessed": "2026-12-03T21:07:05.522Z"
   }
 }

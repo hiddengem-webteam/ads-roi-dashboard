@@ -15,8 +15,15 @@ function isExcludedCampaign(lower: string): boolean {
 // runs its own "SP | <property> | …" campaigns (Willow, Black Walnut; probably
 // Launch Boom, unconfirmed) and they stay out of Selah's ROI. Account-scoped so
 // another client's "SP |" name is not swept up.
+// Per Shawal (2026-12-03): The Preserve and Dunya Camp count only HiddenGem's own
+// funnel campaigns (names starting "ToF"/"MoF"/"BoF"). Everything else in those
+// accounts is another agency's ("Cl:Preserve_…", "Leads | … | RLP") or the
+// client's legacy campaigns ("Fall step 2", "LAL winter purchase", …).
+const NOT_HG_FUNNEL = /^(?!(tof|mof|bof)\b)/;
 const CLIENT_RUN_CAMPAIGN_PATTERNS: Record<string, RegExp[]> = {
   'selah place': [/^sp\s*\|/],
+  'the preserve': [NOT_HG_FUNNEL],
+  'dunya camp': [NOT_HG_FUNNEL],
 };
 
 export function isClientRunCampaign(accountName: string, campaignName: string): boolean {

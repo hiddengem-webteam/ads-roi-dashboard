@@ -7,9 +7,12 @@
 // DRAFT. Not in this map yet (no November row on 2026-12-03): Flohom, Nature
 // Nooks. Arca Boutique Hotel is left out on purpose: its row reads $6,000 /
 // 500 leads dated 27 Nov (round placeholder figures), while Anna's tab totals
-// $84,050.64 across all sources. Dunya Camp has leads (481) but no revenue and
-// is out of the draft's scope. Glasscombe's revenue is left out as in previous
-// months (GBP; the sheet's £/$15,633 also includes 4 cancelled bookings).
+// $84,050.64 across all sources. Dunya Camp has leads (481) but no revenue
+// (ads-only). Sheet figures stand even where they include cancelled bookings
+// (Taberg 5 / $3,542.20, Glasscombe 4 / $2,553.40), per Shawal 2026-12-03.
+// Glasscombe now uses its sheet figure (the AM tab fallback is in the same
+// Cloudbeds currency, so leaving the sheet out never solved the GBP question;
+// currency still to confirm with Charlotte).
 // Parker Reserve's tab has its header on row 3 (revenue 13,188.84, leads 50).
 import type { ClientReportingFigures } from '@/components/september/septemberReportingSheetData';
 
@@ -23,7 +26,8 @@ export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = 
   'Columbia Gorge Getaways': { directBookingRevenue: 12275, newLeads: 118 },
   'Endless Stays': { directBookingRevenue: 47919.58, newLeads: 1611 },
   'Evergreen Cabins': { directBookingRevenue: 28449.6, newLeads: 1147 },
-  'Glasscombe': { directBookingRevenue: 0, newLeads: 854 },
+  'Dunya Camp': { directBookingRevenue: 0, newLeads: 481 },
+  'Glasscombe': { directBookingRevenue: 15633, newLeads: 854 },
   'Gooseberry Lodges': { directBookingRevenue: 23405, newLeads: 285 },
   'Green Springs Inn': { directBookingRevenue: 46517.8, newLeads: 288 },
   'Hiawassee Glamping': { directBookingRevenue: 18960, newLeads: 243 },

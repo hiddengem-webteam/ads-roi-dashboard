@@ -2,10 +2,10 @@
   "period": "November 2026",
   "periodId": "november-2026",
   "generatedFrom": "November 2026 (revenue + leads from the Client Performance Tracking sheet; Meta metrics from the November snapshot)",
-  "totalClients": 43,
+  "totalClients": 45,
   "totals": {
-    "totalDirectBookingRevenue": 2147291.54,
-    "totalLeads": 25753
+    "totalDirectBookingRevenue": 2149844.94,
+    "totalLeads": 27132
   },
   "clients": [
     {
@@ -449,6 +449,61 @@
       }
     },
     {
+      "clientName": "Dunya Camp",
+      "note": "Only HiddenGem's funnel campaigns (from 16 November) are counted; the client's own campaigns in the account are excluded. No booking data for November yet, so ad spend is shown without revenue.",
+      "revenueSource": "dashboard-snapshot (sheet revenue not filled)",
+      "totalDirectBookings": null,
+      "totalDirectBookingRevenue": 0,
+      "totalLeads": 481,
+      "leadsSource": "client-reporting-sheet",
+      "overallMetaAdSpend": 981,
+      "totalBookingsAttributedToMeta": 0,
+      "costPerMetaAttributedBooking": null,
+      "avgDirectBookingValue": null,
+      "pctOfBookingValue": null,
+      "directBookingRevenueAttributedToMeta": 0,
+      "metaAttributedRevenueCappedAtTotal": false,
+      "blendedRoas": null,
+      "campaigns": {
+        "followers": {
+          "spend": 485.21,
+          "impressions": 21635,
+          "linkClicks": 1092,
+          "instagramTagLeads": 0,
+          "totalBookings": 0,
+          "costPerBooking": null,
+          "campaignAvgBookingValue": null,
+          "pctOfBookingValue": null,
+          "bookingRevenue": 0,
+          "roas": null
+        },
+        "retargeting": {
+          "spend": 247.82,
+          "impressions": 25200,
+          "linkClicks": 364,
+          "totalBookings": 0,
+          "costPerBooking": null,
+          "campaignAvgBookingValue": null,
+          "pctOfBookingValue": null,
+          "bookingRevenue": 0,
+          "roas": null
+        },
+        "newLeads": {
+          "spend": 247.97,
+          "impressions": 17567,
+          "linkClicks": 634,
+          "leads": 180,
+          "costPerLead": 1.38,
+          "totalBookings": 0,
+          "costPerBooking": null,
+          "campaignAvgBookingValue": null,
+          "pctOfBookingValue": null,
+          "bookingRevenue": 0,
+          "roas": null
+        }
+      }
+    },
+    {
       "clientName": "Endless Stays",
       "note": null,
       "revenueSource": "client-reporting-sheet",
@@ -616,15 +671,15 @@
     {
       "clientName": "Glasscombe",
       "note": null,
-      "revenueSource": "dashboard-snapshot (sheet revenue not filled)",
+      "revenueSource": "client-reporting-sheet",
       "totalDirectBookings": 19,
-      "totalDirectBookingRevenue": 13079.6,
+      "totalDirectBookingRevenue": 15633,
       "totalLeads": 854,
       "leadsSource": "client-reporting-sheet",
       "overallMetaAdSpend": 1158.26,
       "totalBookingsAttributedToMeta": 14,
       "costPerMetaAttributedBooking": 82.73,
-      "avgDirectBookingValue": 688.4,
+      "avgDirectBookingValue": 822.79,
       "pctOfBookingValue": 10.31,
       "directBookingRevenueAttributedToMeta": 11229.75,
       "metaAttributedRevenueCappedAtTotal": false,
@@ -2091,6 +2146,61 @@
           "linkClicks": 551,
           "leads": 127,
           "costPerLead": 1.96,
+          "totalBookings": 0,
+          "costPerBooking": null,
+          "campaignAvgBookingValue": null,
+          "pctOfBookingValue": null,
+          "bookingRevenue": 0,
+          "roas": null
+        }
+      }
+    },
+    {
+      "clientName": "The Preserve",
+      "note": "Only HiddenGem's funnel campaigns (from 10 November) are counted; the account's other campaigns are run by another agency. No booking data for November yet, so ad spend is shown without revenue.",
+      "revenueSource": "dashboard-snapshot (not listed in reporting sheet)",
+      "totalDirectBookings": null,
+      "totalDirectBookingRevenue": 0,
+      "totalLeads": 898,
+      "leadsSource": "meta-lead-campaigns (no sheet row)",
+      "overallMetaAdSpend": 8809,
+      "totalBookingsAttributedToMeta": 0,
+      "costPerMetaAttributedBooking": null,
+      "avgDirectBookingValue": null,
+      "pctOfBookingValue": null,
+      "directBookingRevenueAttributedToMeta": 0,
+      "metaAttributedRevenueCappedAtTotal": false,
+      "blendedRoas": null,
+      "campaigns": {
+        "followers": {
+          "spend": 3456.94,
+          "impressions": 357010,
+          "linkClicks": 15933,
+          "instagramTagLeads": 0,
+          "totalBookings": 0,
+          "costPerBooking": null,
+          "campaignAvgBookingValue": null,
+          "pctOfBookingValue": null,
+          "bookingRevenue": 0,
+          "roas": null
+        },
+        "retargeting": {
+          "spend": 3261.15,
+          "impressions": 179196,
+          "linkClicks": 3225,
+          "totalBookings": 0,
+          "costPerBooking": null,
+          "campaignAvgBookingValue": null,
+          "pctOfBookingValue": null,
+          "bookingRevenue": 0,
+          "roas": null
+        },
+        "newLeads": {
+          "spend": 2090.91,
+          "impressions": 101149,
+          "linkClicks": 5156,
+          "leads": 898,
+          "costPerLead": 2.33,
           "totalBookings": 0,
           "costPerBooking": null,
           "campaignAvgBookingValue": null,

@@ -15,13 +15,14 @@
 //   * Promo    - data/promo-codes.csv (Nov 2026 patch: Arca, Nine Pines, Lundy,
 //                Preserve rows; Gooseberry / STAY10 / GLASS10 types; Dunya codes)
 //
-// SCOPE (draft defaults, to confirm with Shawal): clients with November spend in
-// the report. Left out for now, spend logged: Dunya Camp (no booking data; HG
-// funnel only since 16 Nov beside the client's legacy campaigns), The Preserve
-// (no AM tab or tracking row; HG funnel since 10-12 Nov beside another
-// agency's "Cl:Preserve_..."/"RLP" campaigns), The Cohost Company (offboarded
-// 11 Nov; November spend is on "MDS - ..." campaigns), Lundy ($12, launched
-// 30 Nov). AM tabs without spend (Raven Rock) are skipped.
+// SCOPE (Shawal, 2026-12-03): clients with November spend in the report. The
+// Preserve and Dunya Camp are in with only HiddenGem's ToF/MoF/BoF campaigns
+// (rule in campaignAnalysis.ts CLIENT_RUN_CAMPAIGN_PATTERNS); both are ads-only
+// until the AMs send booking data. Left out, spend logged: The Cohost Company
+// (offboarded 11 Nov; November spend is on "MDS - ..." campaigns) and Lundy
+// ($12, launched 30 Nov). Taberg's "TF | Speed Plan | Clean build" (created by
+// Denver Brenizer, 21 Nov) stays out: it matches no HG naming rule. AM tabs
+// without spend (Raven Rock) are skipped.
 //
 // Usage: npx tsx scripts/build-november-merged-snapshot.mts
 
@@ -60,6 +61,7 @@ const REPORT_ACCOUNT_TO_CLIENT: Record<string, string> = {
   'Best Texas Travel Ads': 'Best Texas Travel',
   'Bison Ridge Retreat Ads': 'Bison Ridge Retreat',
   'Cabin Collective Ads': 'Cabin Collective',
+  'Dunya Camp': 'Dunya Camp',
   'Columbia Gorge Getaways Ads': 'Columbia Gorge Getaways',
   'Endless Stays Ads': 'Endless Stays',
   'Evergreen Cabins Ads': 'Evergreen Cabins',
@@ -79,6 +81,7 @@ const REPORT_ACCOUNT_TO_CLIENT: Record<string, string> = {
   'Paradise Pointe Ads': 'Paradise Pointe',
   'Parker Reserve Ads': 'Parker Reserve',
   'Ponderosa Pines Resort Ads': 'Ponderosa Pines Resort',
+  'Preserve Sporting Club & Residences': 'The Preserve',
   'Red White & Blue Views Ads': 'Red White & Blue Views',
   'Ridge & Falls Ads': 'Ridge & Falls',
   'Selah.place Ads': 'Selah Place',
@@ -96,8 +99,8 @@ const REPORT_ACCOUNT_TO_CLIENT: Record<string, string> = {
   'Walden Retreats Ads': 'Walden Retreats',
   'Táberg Falls Ads': 'Tàberg Falls',
 };
-// Out of the draft until Shawal decides (see SCOPE above); their spend is logged.
-const PENDING_SCOPE = new Set<string>(['Dunya Camp', 'Preserve Sporting Club & Residences', 'The Cohost Company Ads', 'Lundy Ads']);
+// Left out of November (see SCOPE above); their spend is logged.
+const PENDING_SCOPE = new Set<string>(['The Cohost Company Ads', 'Lundy Ads']);
 
 function csvCell(v: unknown): string {
   const s = v === null || v === undefined ? '' : String(v);
