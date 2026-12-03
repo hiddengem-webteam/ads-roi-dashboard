@@ -4,7 +4,7 @@
   "generatedFrom": "November 2026 (revenue + leads from the Client Performance Tracking sheet; Meta metrics from the November snapshot)",
   "totalClients": 45,
   "totals": {
-    "totalDirectBookingRevenue": 2149844.94,
+    "totalDirectBookingRevenue": 2139238.15,
     "totalLeads": 27132
   },
   "clients": [
@@ -617,14 +617,14 @@
       "clientName": "Flohom",
       "note": null,
       "revenueSource": "dashboard-snapshot (not listed in reporting sheet)",
-      "totalDirectBookings": 76,
-      "totalDirectBookingRevenue": 72446.71,
+      "totalDirectBookings": 65,
+      "totalDirectBookingRevenue": 61839.92,
       "totalLeads": 457,
       "leadsSource": "meta-lead-campaigns (no sheet row)",
       "overallMetaAdSpend": 4247.78,
       "totalBookingsAttributedToMeta": 34,
       "costPerMetaAttributedBooking": 124.93,
-      "avgDirectBookingValue": 953.25,
+      "avgDirectBookingValue": 951.38,
       "pctOfBookingValue": 13.4,
       "directBookingRevenueAttributedToMeta": 31701.21,
       "metaAttributedRevenueCappedAtTotal": false,

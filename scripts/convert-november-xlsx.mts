@@ -129,7 +129,11 @@ class Collector {
     if (f.status !== undefined && (f.dropStatus ?? /cancel|expired|inquiry|declined|denied/i).test(f.status)) { this.drop(`status: ${f.status}`, bk.guest, bk.revenue, bk.date); return false; }
     if (bk.source && OTA_SOURCE.test(bk.source)) { this.drop('OTA source', bk.guest, bk.revenue, bk.source); return false; }
     if (bk.email && OTA_EMAIL.test(bk.email)) { this.drop('OTA relay email', bk.guest, bk.revenue, bk.email.replace(/^[^@]*/, '…')); return false; }
-    if (f.requireMonth !== false && bk.date && !bk.date.startsWith(MONTH)) { this.drop('booked outside November', bk.guest, bk.revenue, bk.date); return false; }
+    if (f.requireMonth !== false && bk.date && !bk.date.startsWith(MONTH)) {
+      const keep = PMS_CORRECTIONS[this.client]?.keepOutsideMonth?.find((k) => Math.abs(k.amount - bk.revenue) < 0.005);
+      if (!keep) { this.drop('booked outside November', bk.guest, bk.revenue, bk.date); return false; }
+      this.notes.push(`kept ${bk.guest} $${bk.revenue} dated ${bk.date}: ${keep.reason}`);
+    }
     if (!Number.isFinite(bk.revenue)) { this.drop('no revenue value', bk.guest, 0); return false; }
     if (bk.revenue <= 0 && !f.keepZero) { this.drop('$0 booking', bk.guest, bk.revenue, bk.code || bk.source || ''); return false; }
     this.bookings.push(bk);
@@ -238,6 +242,30 @@ const HANDLERS: Record<string, { client: string; am: string; h: Handler } | 'ski
   'Nicole/Best Texas Travels': { client: 'Best Texas Travel', am: 'Nicole', h: flat({ guest: ['guest'], revenue: 'total price', date: 'reservation date', code: 'coupon name', discount: 'coupon discount', source: 'channel' }) },
   'Nicole/Nine Pines Retreats': { client: 'Nine Pines Retreats', am: 'Nicole', h: flat({ headerRow: 3, guest: ['guest'], revenue: 'total paid', date: 'reservation date', code: 'coupon name', discount: 'coupon discount', source: 'channel' }) },
 };
+
+// PMS cross-check corrections (HiddenGem AI pms_bookings, read 2026-12-03 with
+// the platform's own status, direct-channel and property rules). Only fixes the
+// PMS settles beyond doubt: rows an AM tab lists as bookings that the PMS
+// records as cancelled / inquiry / expired (Makenna's FLOHOM export has no
+// status column), and month-edge bookings the export dates in UTC. Matched by
+// exact amount, one row per entry.
+const PMS_CORRECTIONS: Record<string, { drop?: { amount: number; reason: string }[]; keepOutsideMonth?: { amount: number; reason: string }[] }> = {
+  Flohom: {
+    drop: ([
+      [1292.48, 'cancelled'], [1355.78, 'cancelled'], [453.44, 'cancelled'], [470.48, 'cancelled'], [553.77, 'cancelled'], [733.23, 'cancelled'],
+      [1077.87, 'inquiry'], [701.54, 'inquiry'], [747.86, 'inquiry'], [793.47, 'inquiry'], [1512.05, 'expired'], [1754.38, 'expired'],
+    ] as [number, string][]).map(([amount, st]) => ({ amount, reason: 'PMS status: ' + st })),
+    keepOutsideMonth: [{ amount: 839.56, reason: 'PMS booked_at is 30 Nov (Eastern); the export shows 1 Dec (UTC)' }],
+  },
+};
+function applyPmsDrops(c: Collector): void {
+  for (const d of PMS_CORRECTIONS[c.client]?.drop ?? []) {
+    const i = c.bookings.findIndex((b) => Math.abs(b.revenue - d.amount) < 0.005);
+    if (i < 0) { c.notes.push('PMS correction found no row at $' + d.amount); continue; }
+    const [b] = c.bookings.splice(i, 1);
+    c.drop(d.reason, b.guest, b.revenue, b.date);
+  }
+}
 
 // Away2PA's code column holds discount names, not codes.
 const AWAY2PA_CODES: [RegExp, string][] = [[/welcome offer/i, 'WELCOME100'], [/welcome ?back/i, 'WELCOMEBACK10']];
@@ -404,6 +432,7 @@ async function main() {
       if (!spec) { unknownTabs.push(key); continue; }
       const c = new Collector(spec.client, spec.am, ws.name);
       spec.h(ws, c);
+      applyPmsDrops(c);
       if (spec.client === 'Away2PA') for (const b of c.bookings) { const hit = AWAY2PA_CODES.find(([re]) => re.test(b.code)); b.code = hit ? hit[1] : b.code; }
       results.push(c.result());
     }
@@ -441,6 +470,8 @@ async function main() {
     };
   });
   fs.writeFileSync(path.join(SRC, 'conversion-audit.json'), JSON.stringify(audit, null, 2), 'utf8');
+  // every kept and removed row, for the corrected workbooks (guest PII: stays in Monthly Data)
+  fs.writeFileSync(path.join(SRC, 'conversion-rows.json'), JSON.stringify(results.map((r) => ({ client: r.client, am: r.am, tab: r.tab, bookings: r.bookings, removed: r.drops, notes: r.notes })), null, 2), 'utf8');
   for (const a of audit) {
     const drops = Object.entries(a.dropsByReason).map(([k, v]) => `${k} ${v.rows} ($${v.revenue.toLocaleString('en-US')})`).join('; ');
     console.log(`${a.client.padEnd(28)} ${String(a.bookings).padStart(3)} bk  $${a.revenue.toLocaleString('en-US').padStart(11)}  codes ${JSON.stringify(a.codes)}${drops ? `  | dropped: ${drops}` : ''}`);

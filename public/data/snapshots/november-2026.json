@@ -2479,8 +2479,8 @@
                 "discount": "",
                 "purpose": "",
                 "campaignType": "Retarget",
-                "uses": 9,
-                "revenue": 9346.589999999998,
+                "uses": 8,
+                "revenue": 8876.109999999999,
                 "guests": [
                   {
                     "name": "Kevin Wiggins",
@@ -2531,14 +2531,6 @@
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Makeda Melton",
-                    "email": "mrmelton79@gmail.com",
-                    "revenue": 470.48,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
                     "name": "Cedric Holland",
                     "email": "cedric.holland56@gmail.com",
                     "revenue": 581.47,
@@ -2557,8 +2549,8 @@
                 ]
               }
             ],
-            "totalUses": 15,
-            "totalRevenue": 15326.749999999998,
+            "totalUses": 14,
+            "totalRevenue": 14856.269999999999,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
             "netIncomeWarning": false
@@ -2578,9 +2570,9 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 72446.71000000004,
-            "avgDirectBookingValue": 953.2461842105267,
-            "directBookingCount": 76,
+            "totalRevenue": 61839.92000000002,
+            "avgDirectBookingValue": 951.3833846153849,
+            "directBookingCount": 65,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
           }
@@ -8682,6 +8674,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-03T21:07:05.522Z"
+    "lastProcessed": "2026-12-03T21:40:40.534Z"
   }
 }
