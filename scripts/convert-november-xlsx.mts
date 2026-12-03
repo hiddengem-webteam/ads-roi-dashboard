@@ -279,6 +279,7 @@ function applyPmsDrops(c: Collector): void {
 // per PMS row; Guesty rows bring their own codes.
 const PMS_REPLACE: Record<string, string> = {
   'Home Base': 'Charlotte', 'Away2PA': 'Alicia', 'Cabin Collective': 'Chiara', 'The Preserve': '(no AM tab)',
+  'Arca Boutique Hotel': 'Anna', // Shawal 2026-12-03: tracking row was a $6,000 placeholder
 };
 interface PmsRow { client: string; external_id: string; booked: string; amount: string; platform: string; guest: string; email: string; code: string }
 function loadPmsRows(): PmsRow[] {

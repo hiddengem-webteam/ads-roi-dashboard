@@ -6,8 +6,8 @@
 //
 // DRAFT. Not in this map yet (no November row on 2026-12-03): Flohom, Nature
 // Nooks. Arca Boutique Hotel is left out on purpose: its row reads $6,000 /
-// 500 leads dated 27 Nov (round placeholder figures), while Anna's tab totals
-// $84,050.64 across all sources. Dunya Camp has leads (481) but no revenue
+// 500 leads dated 27 Nov (round placeholder figures); per Shawal 2026-12-03 its
+// revenue comes from the HG AI PMS (27 bookings, $81,904.84) via the snapshot. Dunya Camp has leads (481) but no revenue
 // (ads-only). Sheet figures stand even where they include cancelled bookings
 // (Taberg 5 / $3,542.20, Glasscombe 4 / $2,553.40), per Shawal 2026-12-03.
 // Glasscombe now uses its sheet figure (the AM tab fallback is in the same

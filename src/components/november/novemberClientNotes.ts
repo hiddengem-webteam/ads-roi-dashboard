@@ -8,5 +8,6 @@ export const NOVEMBER_CLIENT_NOTES: Record<string, string> = {
   'Cabin Collective': 'Direct bookings come from the booking system connected to HiddenGem AI (30 bookings), which includes 5 bookings the monthly booking ledger did not list.',
   'The Preserve': 'Only HiddenGem\'s funnel campaigns (from 10 November) are counted; the account\'s other campaigns are run by another agency. Direct bookings come from the booking system connected to HiddenGem AI (17 bookings); guest details are not available there, so no promo-code bookings can be attributed.',
   'Dunya Camp': 'Only HiddenGem\'s funnel campaigns (from 16 November) are counted; the client\'s own campaigns in the account are excluded. No booking data for November yet, so ad spend is shown without revenue.',
+  'Arca Boutique Hotel': 'Direct bookings come from the booking system connected to HiddenGem AI (27 bookings across website, phone, email and walk-in reservations); no promo codes were recorded.',
   'Nature Nooks': 'No booking data for November yet; ad spend is shown without revenue.',
 };

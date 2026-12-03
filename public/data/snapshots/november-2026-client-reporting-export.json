@@ -4,22 +4,22 @@
   "generatedFrom": "November 2026 (revenue + leads from the Client Performance Tracking sheet; Meta metrics from the November snapshot)",
   "totalClients": 45,
   "totals": {
-    "totalDirectBookingRevenue": 2229114.74,
+    "totalDirectBookingRevenue": 2226968.94,
     "totalLeads": 27132
   },
   "clients": [
     {
       "clientName": "Arca Boutique Hotel",
-      "note": null,
+      "note": "Direct bookings come from the booking system connected to HiddenGem AI (27 bookings across website, phone, email and walk-in reservations); no promo codes were recorded.",
       "revenueSource": "dashboard-snapshot (not listed in reporting sheet)",
-      "totalDirectBookings": 30,
-      "totalDirectBookingRevenue": 84050.64,
+      "totalDirectBookings": 27,
+      "totalDirectBookingRevenue": 81904.84,
       "totalLeads": 110,
       "leadsSource": "meta-lead-campaigns (no sheet row)",
       "overallMetaAdSpend": 415.97,
       "totalBookingsAttributedToMeta": 1,
       "costPerMetaAttributedBooking": 415.97,
-      "avgDirectBookingValue": 2801.69,
+      "avgDirectBookingValue": 3033.51,
       "pctOfBookingValue": 22.12,
       "directBookingRevenueAttributedToMeta": 1880.14,
       "metaAttributedRevenueCappedAtTotal": false,

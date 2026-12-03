@@ -392,9 +392,9 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 84050.64,
-            "avgDirectBookingValue": 2801.688,
-            "directBookingCount": 30,
+            "totalRevenue": 81904.83999999997,
+            "avgDirectBookingValue": 3033.5125925925913,
+            "directBookingCount": 27,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
           }
@@ -8735,6 +8735,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-03T21:47:38.620Z"
+    "lastProcessed": "2026-12-03T22:13:39.269Z"
   }
 }
