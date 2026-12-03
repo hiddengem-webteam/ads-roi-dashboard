@@ -5,8 +5,8 @@
 export const NOVEMBER_CLIENT_NOTES: Record<string, string> = {
   'Nine Pines Retreats': 'Ads started on 25 November, so only the last six days of the month had ads running; the direct booking revenue covers the whole month.',
   'Stay Southern Illinois': 'No booking-level export this month (property revenue summary only); the direct booking revenue is the client reporting sheet figure and the booking count is unavailable. Attributed revenue comes from Meta-reported retargeting purchases only.',
-  'Cabin Collective': 'Booking data comes from a line-item ledger with no booking dates or guest emails; revenue includes taxes and damage protection, as in the client reporting sheet.',
-  'The Preserve': 'Only HiddenGem\'s funnel campaigns (from 10 November) are counted; the account\'s other campaigns are run by another agency. No booking data for November yet, so ad spend is shown without revenue.',
+  'Cabin Collective': 'Direct bookings come from the booking system connected to HiddenGem AI (30 bookings), which includes 5 bookings the monthly booking ledger did not list.',
+  'The Preserve': 'Only HiddenGem\'s funnel campaigns (from 10 November) are counted; the account\'s other campaigns are run by another agency. Direct bookings come from the booking system connected to HiddenGem AI (17 bookings); guest details are not available there, so no promo-code bookings can be attributed.',
   'Dunya Camp': 'Only HiddenGem\'s funnel campaigns (from 16 November) are counted; the client\'s own campaigns in the account are excluded. No booking data for November yet, so ad spend is shown without revenue.',
   'Nature Nooks': 'No booking data for November yet; ad spend is shown without revenue.',
 };

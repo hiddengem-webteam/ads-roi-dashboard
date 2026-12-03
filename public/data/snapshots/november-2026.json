@@ -186,6 +186,11 @@
         "ghl": ""
       },
       {
+        "name": "The Preserve",
+        "pms": "/data/periods/november-2026/xlsx-source/The Preserve/PMS data.csv",
+        "ghl": ""
+      },
+      {
         "name": "Three Suns Cabins",
         "pms": "/data/periods/november-2026/xlsx-source/Three Suns Cabins/PMS data.csv",
         "ghl": ""
@@ -954,20 +959,36 @@
                 "purpose": "New Leads",
                 "campaignType": "Followers",
                 "uses": 17,
-                "revenue": 58328.55,
+                "revenue": 70116.15,
                 "guests": [
                   {
                     "name": "Sedik Rahmani",
                     "email": "rahmani.london2018@gmail.com",
-                    "revenue": 2217,
+                    "revenue": 1417,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Shimon Schlesinger",
-                    "email": "shimonschlesinger@gmail.com",
-                    "revenue": 2045.93,
+                    "name": "TAYLOR GOOD",
+                    "email": "tgood6340@gmail.com",
+                    "revenue": 4142,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Warlen Chery",
+                    "email": "wadsonchery50@gmail.com",
+                    "revenue": 4369,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "TEJAS PAREKH",
+                    "email": "tejasparekh732@gmail.com",
+                    "revenue": 1720.02,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -981,9 +1002,9 @@
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Abraham Pultman",
-                    "email": "abep500@aol.com",
-                    "revenue": 1263.31,
+                    "name": "Victoria Ventura",
+                    "email": "cruziancherry@gmail.com",
+                    "revenue": 1776.7,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -997,65 +1018,9 @@
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Victoria Ventura",
-                    "email": "cruziancherry@gmail.com",
-                    "revenue": 1776.7,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Briana Dade",
-                    "email": "da.brithe1@gmail.com",
-                    "revenue": 5537.2,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Anthony Wadie",
-                    "email": "jesstony2016@gmail.com",
-                    "revenue": 5123,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Warlen Chery",
-                    "email": "wadsonchery50@gmail.com",
-                    "revenue": 4469,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Ying Yu Tousignant Villemure",
-                    "email": "yingyu87@gmail.com",
-                    "revenue": 3746.33,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "christopher carbuccia",
-                    "email": "christopherc7186@hstat.org",
-                    "revenue": 2647.61,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Evan Yudkovich",
-                    "email": "evan11023@gmail.com",
-                    "revenue": 2516.81,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "TEJAS PAREKH",
-                    "email": "tejasparekh732@gmail.com",
-                    "revenue": 860.01,
+                    "name": "Abraham Pultman",
+                    "email": "abep500@aol.com",
+                    "revenue": 1263.31,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1069,17 +1034,17 @@
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Paul Hyer",
-                    "email": "hyerpaul@yahoo.com",
-                    "revenue": 2255.21,
+                    "name": "Ying Yu Tousignant Villemure",
+                    "email": "yingyu87@gmail.com",
+                    "revenue": 3746.33,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "TAYLOR GOOD",
-                    "email": "tgood6340@gmail.com",
-                    "revenue": 2071,
+                    "name": "Paul Hyer",
+                    "email": "hyerpaul@yahoo.com",
+                    "revenue": 4510.42,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1087,7 +1052,47 @@
                   {
                     "name": "Jennifer Quigley",
                     "email": "moez12@yahoo.com",
-                    "revenue": 2336.96,
+                    "revenue": 4673.92,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Briana Dade",
+                    "email": "da.brithe1@gmail.com",
+                    "revenue": 5537.2,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "christopher carbuccia",
+                    "email": "christopherc7186@hstat.org",
+                    "revenue": 5295.22,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Shimon Schlesinger",
+                    "email": "shimonschlesinger@gmail.com",
+                    "revenue": 2045.93,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Evan Yudkovich",
+                    "email": "evan11023@gmail.com",
+                    "revenue": 5033.62,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Anthony Wadie",
+                    "email": "jesstony2016@gmail.com",
+                    "revenue": 5123,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1100,20 +1105,20 @@
                 "purpose": "Past Guests",
                 "campaignType": "Followers",
                 "uses": 2,
-                "revenue": 3714.72,
+                "revenue": 5116.74,
                 "guests": [
                   {
-                    "name": "Seddik Rahmani",
-                    "email": "rahmani.london2018@gmail.com",
-                    "revenue": 2212.7,
+                    "name": "Oleksandr Stoyanov",
+                    "email": "portman14071990@gmail.com",
+                    "revenue": 2904.04,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Oleksandr Stoyanov",
-                    "email": "portman14071990@gmail.com",
-                    "revenue": 1502.02,
+                    "name": "Seddik Rahmani",
+                    "email": "rahmani.london2018@gmail.com",
+                    "revenue": 2212.7,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1131,7 +1136,7 @@
               }
             ],
             "totalUses": 19,
-            "totalRevenue": 62043.270000000004,
+            "totalRevenue": 75232.89,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
             "netIncomeWarning": false
@@ -1151,9 +1156,9 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 170200.69999999998,
-            "avgDirectBookingValue": 4052.3976190476187,
-            "directBookingCount": 42,
+            "totalRevenue": 256871.55,
+            "avgDirectBookingValue": 5137.431,
+            "directBookingCount": 50,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
           }
@@ -1751,64 +1756,64 @@
                 "revenue": 14173.48,
                 "guests": [
                   {
-                    "name": "ORB19871648",
-                    "email": "",
+                    "name": "Shelby Leigh Coleman",
+                    "email": "colemanshelbyleigh@gmail.com",
                     "revenue": 2140.09,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "ORB19873078",
-                    "email": "",
+                    "name": "Jonathan Roberts",
+                    "email": "jonathan.roberts469@gmail.com",
                     "revenue": 2921.08,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "ORB19925129",
-                    "email": "",
+                    "name": "Tashai Hildreth",
+                    "email": "tshhildreth@yahoo.com",
                     "revenue": 1996.69,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "ORB19937132",
-                    "email": "",
+                    "name": "Teresa Santos",
+                    "email": "lovelytsantos@gmail.com",
                     "revenue": 1030.87,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "ORB20015417",
-                    "email": "",
+                    "name": "Jamie Cherpitel",
+                    "email": "jlturner08@gmail.com",
                     "revenue": 1779.12,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "ORB20021910",
-                    "email": "",
+                    "name": "Justin Weber",
+                    "email": "cmrweber@msn.com",
                     "revenue": 1801.33,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "ORB20129619",
-                    "email": "",
+                    "name": "Misty Sheldon",
+                    "email": "sheldonmisty@yahoo.com",
                     "revenue": 870.74,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "ORB20132573",
-                    "email": "",
+                    "name": "Kaila Rice",
+                    "email": "kailaricelpc@gmail.com",
                     "revenue": 1633.56,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
@@ -1825,8 +1830,8 @@
                 "revenue": 2027.85,
                 "guests": [
                   {
-                    "name": "ORB20136472",
-                    "email": "",
+                    "name": "Janine Bertelsen",
+                    "email": "jninecos@aol.com",
                     "revenue": 2027.85,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
@@ -1874,9 +1879,9 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 47297.74,
-            "avgDirectBookingValue": 1891.9096,
-            "directBookingCount": 25,
+            "totalRevenue": 56835.669999999984,
+            "avgDirectBookingValue": 1894.5223333333329,
+            "directBookingCount": 30,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
           }
@@ -3583,21 +3588,13 @@
                 "discount": "$250 off",
                 "purpose": "3 night minimum",
                 "campaignType": "Followers",
-                "uses": 4,
-                "revenue": 7055.3,
+                "uses": 5,
+                "revenue": 10339.93,
                 "guests": [
                   {
                     "name": "Paola Malone",
                     "email": "paolacuev@gmail.com",
                     "revenue": 867.56,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Iman Hughes",
-                    "email": "hughesnor0426@yahoo.com",
-                    "revenue": 730.25,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -3611,9 +3608,25 @@
                     "isZeroRevenue": false
                   },
                   {
+                    "name": "Holly Gardner",
+                    "email": "jhhgardner@sbcglobal.net",
+                    "revenue": 3284.63,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
                     "name": "Joseph Cook",
                     "email": "c3acad@gmail.com",
                     "revenue": 4035.46,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Iman Hughes",
+                    "email": "hughesnor0426@yahoo.com",
+                    "revenue": 730.25,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -3647,8 +3660,8 @@
                 ]
               }
             ],
-            "totalUses": 6,
-            "totalRevenue": 21970.22,
+            "totalUses": 7,
+            "totalRevenue": 25254.85,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
             "netIncomeWarning": false
@@ -3668,9 +3681,9 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 142357.05000000002,
-            "avgDirectBookingValue": 2847.1410000000005,
-            "directBookingCount": 50,
+            "totalRevenue": 151422.89000000004,
+            "avgDirectBookingValue": 2703.9801785714294,
+            "directBookingCount": 56,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
           }
@@ -5409,8 +5422,49 @@
             "purchasesConversionValue": 1208.4
           }
         },
-        "pmsAnalysis": null,
-        "hasPMS": false,
+        "pmsAnalysis": {
+          "clientName": "The Preserve",
+          "promoCode": {
+            "codes": [
+              {
+                "code": "PRESERVE150",
+                "discount": "$150 off",
+                "purpose": "Other",
+                "campaignType": "General",
+                "uses": 0,
+                "revenue": 0,
+                "guests": []
+              }
+            ],
+            "totalUses": 0,
+            "totalRevenue": 0,
+            "unrecognizedCodes": [],
+            "missingFromPromoSheet": false,
+            "netIncomeWarning": false
+          },
+          "instagram": {
+            "matchCount": 0,
+            "totalRevenue": 0,
+            "matches": [],
+            "hasNoEmail": false,
+            "totalGHLLeads": 0
+          },
+          "facebook": {
+            "matchCount": 0,
+            "totalRevenue": 0,
+            "matches": [],
+            "hasNoEmail": false,
+            "totalGHLLeads": 0
+          },
+          "summary": {
+            "totalRevenue": 33934,
+            "avgDirectBookingValue": 1996.1176470588234,
+            "directBookingCount": 17,
+            "zeroRevenueCount": 0,
+            "hasSourceColumn": true
+          }
+        },
+        "hasPMS": true,
         "hasGHL": false
       },
       "Red White & Blue Views": {
@@ -8639,6 +8693,13 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       },
       {
+        "id": "missing-ghl-The-Preserve-",
+        "type": "missing-ghl",
+        "clientName": "The Preserve",
+        "message": "The Preserve: No GHL data file — lead matching unavailable",
+        "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
+      },
+      {
         "id": "missing-ghl-Three-Suns-Cabins-",
         "type": "missing-ghl",
         "clientName": "Three Suns Cabins",
@@ -8674,6 +8735,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-03T21:40:40.534Z"
+    "lastProcessed": "2026-12-03T21:47:38.620Z"
   }
 }

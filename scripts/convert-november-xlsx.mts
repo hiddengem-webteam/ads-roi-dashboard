@@ -153,7 +153,7 @@ function sideUses(t: Table, resH: string, codeOf: (row: Table['rows'][number]) =
 type Handler = (ws: ExcelJS.Worksheet, c: Collector) => void;
 
 /** Generic flat export: one header row, named columns. */
-function flat(cols: { guest: string[]; email?: string; revenue: string; date?: string; dmy?: boolean; code?: string; discount?: string; source?: string; status?: string; headerRow?: number; to?: number; codeFromText?: (s: string) => string; requireMonth?: boolean; dedupe?: string[] }): Handler {
+function flat(cols: { guest: string[]; email?: string; revenue: string; date?: string; dmy?: boolean; code?: string; discount?: string; source?: string; status?: string; headerRow?: number; to?: number; codeFromText?: (s: string) => string; requireMonth?: boolean; dedupe?: string[]; ref?: string }): Handler {
   return (ws, c) => {
     const t = readTable(ws, { headerRow: cols.headerRow, to: cols.to });
     for (const row of t.rows) {
@@ -169,6 +169,7 @@ function flat(cols: { guest: string[]; email?: string; revenue: string; date?: s
         date: cols.date ? isoDate(row.get(cols.date), cols.dmy) : '',
         code, discount: disc,
         source: cols.source ? str(row.get(cols.source)) : '',
+        ref: cols.ref ? str(row.get(cols.ref)) : undefined,
       }, { status: cols.status ? str(row.get(cols.status)) : undefined, requireMonth: cols.requireMonth, dedupeKey: cols.dedupe ? cols.dedupe.map((h) => str(row.get(h)).toLowerCase()).join('|') : undefined });
     }
   };
@@ -192,7 +193,7 @@ const HANDLERS: Record<string, { client: string; am: string; h: Handler } | 'ski
   'Alicia/Gooseberry': { client: 'Gooseberry Lodges', am: 'Alicia', h: flat({ guest: ['first name', 'last name'], email: 'e-mail', revenue: 'payment total', date: 'booked-on date', code: 'promotion code', discount: 'promotional discount' }) },
   'Alicia/Away2PA': {
     client: 'Away2PA', am: 'Alicia', h: flat({
-      guest: ['first name', 'last name'], email: 'email address', revenue: 'paid', date: 'booked', discount: 'discount amount', code: 'discount name',
+      guest: ['first name', 'last name'], email: 'email address', revenue: 'paid', date: 'booked', discount: 'discount amount', code: 'discount name', ref: 'booking #',
       // "HiddenGem- Welcome Offer based on $100.00 per stay" = WELCOME100; "Welcome Back- HG …" = WELCOMEBACK10
     }),
   },
@@ -265,6 +266,54 @@ function applyPmsDrops(c: Collector): void {
     const [b] = c.bookings.splice(i, 1);
     c.drop(d.reason, b.guest, b.revenue, b.date);
   }
+}
+
+// Clients whose November bookings come from the HiddenGem AI PMS instead of the
+// AM tab (Shawal, 2026-12-03: "use the PMS figures now"): the tab misses
+// bookings the PMS has (Home Base, Cabin Collective), carries part-payments
+// (Away2PA's "Paid"), or there is no tab (The Preserve, Brightwild). Rows in
+// Monthly Data/2026-11 November/pms-bookings.csv, pulled with the platform's
+// rules (booked in Nov ET, revenue statuses, non-OTA incl. Hopper / Google
+// Vacation Rentals, no owner stays, tenant property filter). Promo codes carry
+// over from the AM tab by booking number (OwnerRez ORB…) or email, one AM row
+// per PMS row; Guesty rows bring their own codes.
+const PMS_REPLACE: Record<string, string> = {
+  'Home Base': 'Charlotte', 'Away2PA': 'Alicia', 'Cabin Collective': 'Chiara', 'The Preserve': '(no AM tab)',
+};
+interface PmsRow { client: string; external_id: string; booked: string; amount: string; platform: string; guest: string; email: string; code: string }
+function loadPmsRows(): PmsRow[] {
+  const file = path.join(SRC, 'pms-bookings.csv');
+  if (!fs.existsSync(file)) return [];
+  const lines = fs.readFileSync(file, 'utf8').trim().split(/\r?\n/);
+  const hdr = lines[0].split(',');
+  return lines.slice(1).map((l) => { const v = l.split(','); return Object.fromEntries(hdr.map((h, i) => [h, (v[i] ?? '').trim()])) as unknown as PmsRow; });
+}
+function replaceWithPms(c: Collector, rows: PmsRow[]): void {
+  const mine = rows.filter((r) => r.client === c.client);
+  if (!mine.length) return;
+  const byRef = new Map<string, Booking>();
+  const byEmail = new Map<string, Booking[]>();
+  for (const b of c.bookings) {
+    if (b.ref) byRef.set(b.ref.replace(/^ORB/i, ''), b);
+    if (b.email) byEmail.set(b.email.toLowerCase(), [...(byEmail.get(b.email.toLowerCase()) ?? []), b]);
+  }
+  const used = new Set<Booking>();
+  const next: Booking[] = mine.map((p) => {
+    let am = byRef.get(p.external_id);
+    if (am && used.has(am)) am = undefined;
+    if (!am && p.email) am = (byEmail.get(p.email.toLowerCase()) ?? []).find((b) => !used.has(b));
+    // last resort for rows without email (e.g. a manual Guesty booking): same guest name
+    if (!am) am = c.bookings.find((b) => !used.has(b) && normName(b.guest) === normName(p.guest) && normName(p.guest).length > 4);
+    if (am) used.add(am);
+    return { guest: p.guest, email: p.email, revenue: Number(p.amount), date: p.booked, code: p.code || am?.code || '', discount: am?.discount ?? 0, source: p.platform + ' (HG AI PMS)', ref: p.external_id };
+  });
+  let updated = 0;
+  for (const b of c.bookings) {
+    if (!used.has(b)) c.drop('not a confirmed direct November booking in the PMS', b.guest, b.revenue, b.ref || b.date);
+    else updated++;
+  }
+  c.notes.push('bookings taken from the HG AI PMS (' + next.length + '); ' + updated + ' matched an AM row (codes carried over), ' + (next.length - updated) + ' were missing from the tab');
+  c.bookings = next;
 }
 
 // Away2PA's code column holds discount names, not codes.
@@ -421,6 +470,7 @@ async function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   const results: TabResult[] = [];
+  const pmsRows = loadPmsRows();
   const unknownTabs: string[] = [];
   for (const [am, file] of FILES) {
     const wb = new ExcelJS.Workbook();
@@ -434,8 +484,16 @@ async function main() {
       spec.h(ws, c);
       applyPmsDrops(c);
       if (spec.client === 'Away2PA') for (const b of c.bookings) { const hit = AWAY2PA_CODES.find(([re]) => re.test(b.code)); b.code = hit ? hit[1] : b.code; }
+      if (PMS_REPLACE[spec.client]) replaceWithPms(c, pmsRows);
       results.push(c.result());
     }
+  }
+
+  for (const [client, am] of Object.entries(PMS_REPLACE)) {
+    if (results.some((r) => r.client === client)) continue;
+    const c = new Collector(client, am, '(HG AI PMS, no AM tab)');
+    replaceWithPms(c, pmsRows);
+    if (c.bookings.length) results.push(c.result());
   }
 
   const csvCell = (v: unknown) => { const s = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };

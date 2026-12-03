@@ -52,6 +52,7 @@ const RULES = [
   '  • $0 rows (owner blocks, comps, unpaid holds)',
   '  • repeated room rows: ResNexus repeats the full reservation total on every room of a multi-room booking',
   '  • rows the HiddenGem AI PMS records as cancelled / inquiry / expired (FLOHOM)',
+  'Away2PA, Cabin Collective and Home Base: bookings taken from the HiddenGem AI PMS (the tab missed bookings or listed part-payments); promo codes carried over from the tab.',
   'Promo codes were taken from the code column, discount text, line items or the side tables of package uses.',
   'PMS check: HiddenGem AI booking data for the same month (platform rules). "exact" = same bookings and revenue as the cleaned tab.',
 ];
@@ -60,7 +61,8 @@ const money = '#,##0.00';
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const byAm = new Map<string, TabRows[]>();
-  for (const r of rows) byAm.set(r.am, [...(byAm.get(r.am) ?? []), r]);
+  // clients with no AM tab (e.g. The Preserve from the PMS) get no corrected AM workbook
+  for (const r of rows) if (!r.am.startsWith('(')) byAm.set(r.am, [...(byAm.get(r.am) ?? []), r]);
   const written: string[] = [];
   for (const [am, tabs] of [...byAm].sort()) {
     const wb = new ExcelJS.Workbook();

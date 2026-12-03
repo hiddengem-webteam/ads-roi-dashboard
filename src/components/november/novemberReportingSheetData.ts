@@ -18,11 +18,15 @@ import type { ClientReportingFigures } from '@/components/september/septemberRep
 
 export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = {
   'Asheville River Cabins': { directBookingRevenue: 96759.27, newLeads: 1304 },
-  'Away2PA': { directBookingRevenue: 219532.73, newLeads: 1910 },
+  // Per Shawal 2026-12-03, Away2PA, Cabin Collective and Home Base use the HG AI
+  // PMS bookings (0 = take revenue from the snapshot, which now holds them):
+  // Away2PA PMS 50 / $256,871.55 (sheet 219,532.73; tab 'Paid' = part-payments),
+  // Cabin Collective PMS 30 / $56,835.67 (sheet = ledger 47,297.74, 5 bookings short).
+  'Away2PA': { directBookingRevenue: 0, newLeads: 1910 },
   'Awayframes': { directBookingRevenue: 38072.23, newLeads: 1071 },
   'Best Texas Travel': { directBookingRevenue: 18970.26, newLeads: 181 },
   'Bison Ridge Retreat': { directBookingRevenue: 939.06, newLeads: 185 },
-  'Cabin Collective': { directBookingRevenue: 47297.74, newLeads: 323 },
+  'Cabin Collective': { directBookingRevenue: 0, newLeads: 323 },
   'Columbia Gorge Getaways': { directBookingRevenue: 12275, newLeads: 118 },
   'Endless Stays': { directBookingRevenue: 47919.58, newLeads: 1611 },
   'Evergreen Cabins': { directBookingRevenue: 28449.6, newLeads: 1147 },
@@ -31,9 +35,9 @@ export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = 
   'Gooseberry Lodges': { directBookingRevenue: 23405, newLeads: 285 },
   'Green Springs Inn': { directBookingRevenue: 46517.8, newLeads: 288 },
   'Hiawassee Glamping': { directBookingRevenue: 18960, newLeads: 243 },
-  // Sheet reads 285,306.45 = the tab's 50 booking rows (142,357.05) + the tab's
-  // own 'Total (USD)' row (142,949.40) summed again: a double count. 0 = use
-  // the booking rows until Charlotte corrects the sheet.
+  // Sheet reads 285,306.45 = the tab's 50 rows (142,357.05) + the tab's 'Total
+  // (USD)' row (142,949.40) again: a double count. Now the HG AI PMS bookings:
+  // 56 / $151,422.89 (Hopper and owner stays excluded).
   'Home Base': { directBookingRevenue: 0, newLeads: 172 },
   'Inspired Retreats': { directBookingRevenue: 47230.75, newLeads: 394 },
   'Little River Landing': { directBookingRevenue: 2436.3, newLeads: 116 },
