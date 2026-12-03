@@ -1,0 +1,10 @@
+// Per-client notes for November 2026 (DRAFT), shown on each client's November
+// view and included in the client-reporting JSON export. Keys are canonical
+// dashboard client names. Data caveats only so far; AM notes from the tracking
+// sheet ("Launched new RT Ads" etc.) are internal and left out.
+export const NOVEMBER_CLIENT_NOTES: Record<string, string> = {
+  'Nine Pines Retreats': 'Ads started on 25 November, so only the last six days of the month had ads running; the direct booking revenue covers the whole month.',
+  'Stay Southern Illinois': 'No booking-level export this month (property revenue summary only); the direct booking revenue is the client reporting sheet figure and the booking count is unavailable. Attributed revenue comes from Meta-reported retargeting purchases only.',
+  'Cabin Collective': 'Booking data comes from a line-item ledger with no booking dates or guest emails; revenue includes taxes and damage protection, as in the client reporting sheet.',
+  'Nature Nooks': 'No booking data for November yet; ad spend is shown without revenue.',
+};

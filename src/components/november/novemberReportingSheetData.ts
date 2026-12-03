@@ -1,0 +1,60 @@
+// November 2026 figures from the "Client Performance Tracking" Google Sheet
+// (each client tab's November 2026 row: "Direct Booking Revenue" + "🎉 New
+// Leads"), read 2026-12-03 from the full workbook export. A zero revenue here
+// means the revenue is deliberately not taken from the sheet: the page falls
+// back to the AM booking tab while still using the sheet's lead count.
+//
+// DRAFT. Not in this map yet (no November row on 2026-12-03): Flohom, Nature
+// Nooks. Arca Boutique Hotel is left out on purpose: its row reads $6,000 /
+// 500 leads dated 27 Nov (round placeholder figures), while Anna's tab totals
+// $84,050.64 across all sources. Dunya Camp has leads (481) but no revenue and
+// is out of the draft's scope. Glasscombe's revenue is left out as in previous
+// months (GBP; the sheet's £/$15,633 also includes 4 cancelled bookings).
+// Parker Reserve's tab has its header on row 3 (revenue 13,188.84, leads 50).
+import type { ClientReportingFigures } from '@/components/september/septemberReportingSheetData';
+
+export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = {
+  'Asheville River Cabins': { directBookingRevenue: 96759.27, newLeads: 1304 },
+  'Away2PA': { directBookingRevenue: 219532.73, newLeads: 1910 },
+  'Awayframes': { directBookingRevenue: 38072.23, newLeads: 1071 },
+  'Best Texas Travel': { directBookingRevenue: 18970.26, newLeads: 181 },
+  'Bison Ridge Retreat': { directBookingRevenue: 939.06, newLeads: 185 },
+  'Cabin Collective': { directBookingRevenue: 47297.74, newLeads: 323 },
+  'Columbia Gorge Getaways': { directBookingRevenue: 12275, newLeads: 118 },
+  'Endless Stays': { directBookingRevenue: 47919.58, newLeads: 1611 },
+  'Evergreen Cabins': { directBookingRevenue: 28449.6, newLeads: 1147 },
+  'Glasscombe': { directBookingRevenue: 0, newLeads: 854 },
+  'Gooseberry Lodges': { directBookingRevenue: 23405, newLeads: 285 },
+  'Green Springs Inn': { directBookingRevenue: 46517.8, newLeads: 288 },
+  'Hiawassee Glamping': { directBookingRevenue: 18960, newLeads: 243 },
+  // Sheet reads 285,306.45 = the tab's 50 booking rows (142,357.05) + the tab's
+  // own 'Total (USD)' row (142,949.40) summed again: a double count. 0 = use
+  // the booking rows until Charlotte corrects the sheet.
+  'Home Base': { directBookingRevenue: 0, newLeads: 172 },
+  'Inspired Retreats': { directBookingRevenue: 47230.75, newLeads: 394 },
+  'Little River Landing': { directBookingRevenue: 2436.3, newLeads: 116 },
+  'Myrinn': { directBookingRevenue: 4957.35, newLeads: 168 },
+  'Nine Pines Retreats': { directBookingRevenue: 31859.62, newLeads: 53 },
+  'North Star Lodge & Resort': { directBookingRevenue: 61388.32, newLeads: 169 },
+  'Oak & Ember': { directBookingRevenue: 19840.42, newLeads: 1582 },
+  'Paradise Pointe': { directBookingRevenue: 156269.03, newLeads: 1205 },
+  'Parker Reserve': { directBookingRevenue: 13188.84, newLeads: 50 },
+  'Ponderosa Pines Resort': { directBookingRevenue: 47722.2, newLeads: 669 },
+  'Red White & Blue Views': { directBookingRevenue: 10467.81, newLeads: 185 },
+  'Ridge & Falls': { directBookingRevenue: 6974.64, newLeads: 318 },
+  'Selah Place': { directBookingRevenue: 19591, newLeads: 762 },
+  'Starlight Haven Hot Springs': { directBookingRevenue: 116963.63, newLeads: 1644 },
+  'Starlight Haven Weiss Lake': { directBookingRevenue: 37615.4, newLeads: 515 },
+  'Stay on 30a': { directBookingRevenue: 356181.73, newLeads: 893 },
+  'Stay Saluda': { directBookingRevenue: 20029.89, newLeads: 810 },
+  'Stay Southern Illinois': { directBookingRevenue: 9152.29, newLeads: 319 },
+  'Stay with Branch': { directBookingRevenue: 2574.66, newLeads: 208 },
+  'StayLuxe': { directBookingRevenue: 500, newLeads: 138 },
+  'Sunapee Stays': { directBookingRevenue: 19327.32, newLeads: 126 },
+  'The Outpost': { directBookingRevenue: 11132.51, newLeads: 201 },
+  'Three Suns Cabins': { directBookingRevenue: 8246.45, newLeads: 80 },
+  'Treetop Escapes': { directBookingRevenue: 40922.79, newLeads: 1342 },
+  'Tuxedo Falls': { directBookingRevenue: 55595.57, newLeads: 288 },
+  'Tàberg Falls': { directBookingRevenue: 60161, newLeads: 2872 },
+  'Walden Retreats': { directBookingRevenue: 75929.75, newLeads: 367 },
+};

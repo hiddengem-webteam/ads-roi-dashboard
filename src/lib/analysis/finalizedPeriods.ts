@@ -15,6 +15,8 @@ import { SEPTEMBER_REPORTING_SHEET } from '@/components/september/septemberRepor
 import { SEPTEMBER_CLIENT_NOTES } from '@/components/september/septemberClientNotes';
 import { OCTOBER_REPORTING_SHEET } from '@/components/october/octoberReportingSheetData';
 import { OCTOBER_CLIENT_NOTES } from '@/components/october/octoberClientNotes';
+import { NOVEMBER_REPORTING_SHEET } from '@/components/november/novemberReportingSheetData';
+import { NOVEMBER_CLIENT_NOTES } from '@/components/november/novemberClientNotes';
 import { AUGUST_REPORTING_SHEET } from '@/components/august/augustReportingSheetData';
 import { CLIENT_REPORTING_SHEET as JULY_REPORTING_SHEET } from '@/components/july/clientReportingSheetData';
 
@@ -32,6 +34,17 @@ export interface FinalizedPeriod {
 }
 
 export const FINALIZED_PERIODS: FinalizedPeriod[] = [
+  // DRAFT (built 2026-12-03, not signed off): seven AM workbooks + November
+  // ad-set report from the Marketing API; tracking-sheet figures for 40
+  // clients (see novemberReportingSheetData). Scope and AM cleaning pending.
+  {
+    id: 'november-2026',
+    label: 'November 2026',
+    snapshot: '/data/snapshots/november-2026.json',
+    sheet: NOVEMBER_REPORTING_SHEET,
+    notes: NOVEMBER_CLIENT_NOTES,
+    finalizedOn: '2026-12-03',
+  },
   // DRAFT (built 2026-11-02, not yet signed off): AM sheets + Oct Ads Manager
   // report; tracking-sheet figures partial (see octoberReportingSheetData).
   {

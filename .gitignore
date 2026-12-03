@@ -58,6 +58,8 @@ next-env.d.ts
 !/public/data/snapshots/august-2026.json
 !/public/data/snapshots/october-2026.json
 !/public/data/snapshots/october-2026-client-reporting-export.json
+!/public/data/snapshots/november-2026.json
+!/public/data/snapshots/november-2026-client-reporting-export.json
 !/public/data/snapshots/september-2026.json
 # Snapshot-only months (platform sync output frozen 2026-10-15) so Netlify,
 # where the sync does not run, still serves them. Same PII caveat as above.

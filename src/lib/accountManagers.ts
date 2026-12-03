@@ -55,6 +55,10 @@ export const ACCOUNT_MANAGERS: Record<string, string> = {
   'Ridge & Falls': 'Makenna',
   'Tuxedo Falls': 'Chiara',
   'Walden Retreats': 'Anna',
+  // Added 2026-12-03 for November 2026: the AM workbook that carried each new client's tab
+  'Gooseberry Lodges': 'Alicia',
+  'Arca Boutique Hotel': 'Anna',
+  'Nine Pines Retreats': 'Nicole',
 };
 
 /** Filter value for clients with no AM in the list. */
