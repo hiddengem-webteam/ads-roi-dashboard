@@ -250,7 +250,7 @@ const HANDLERS: Record<string, { client: string; am: string; h: Handler } | 'ski
 // records as cancelled / inquiry / expired (Makenna's FLOHOM export has no
 // status column), and month-edge bookings the export dates in UTC. Matched by
 // exact amount, one row per entry.
-const PMS_CORRECTIONS: Record<string, { drop?: { amount: number; reason: string }[]; keepOutsideMonth?: { amount: number; reason: string }[] }> = {
+const PMS_CORRECTIONS: Record<string, { drop?: { amount: number; reason: string }[]; keepOutsideMonth?: { amount: number; reason: string }[]; adjust?: { amount: number; to: number; reason: string }[] }> = {
   Flohom: {
     drop: ([
       [1292.48, 'cancelled'], [1355.78, 'cancelled'], [453.44, 'cancelled'], [470.48, 'cancelled'], [553.77, 'cancelled'], [733.23, 'cancelled'],
@@ -258,8 +258,21 @@ const PMS_CORRECTIONS: Record<string, { drop?: { amount: number; reason: string 
     ] as [number, string][]).map(([amount, st]) => ({ amount, reason: 'PMS status: ' + st })),
     keepOutsideMonth: [{ amount: 839.56, reason: 'PMS booked_at is 30 Nov (Eastern); the export shows 1 Dec (UTC)' }],
   },
+  // Nicole's tab lists 8 VIP100 bookings at their price before the $100 discount;
+  // the PMS has them after it (Shawal 2026-12-03: use the PMS figure, $9,667.81).
+  'Red White & Blue Views': {
+    adjust: [605.38, 605.38, 605.38, 605.38, 424.43, 424.43, 424.43, 424.43].map((amount) => ({ amount, to: Math.round((amount - 100) * 100) / 100, reason: 'PMS amount after the VIP100 discount' })),
+  },
 };
 function applyPmsDrops(c: Collector): void {
+  for (const a of PMS_CORRECTIONS[c.client]?.adjust ?? []) {
+    const b = c.bookings.find((x) => Math.abs(x.revenue - a.amount) < 0.005 && !(x as Booking & { adjusted?: boolean }).adjusted);
+    if (!b) { c.notes.push('PMS adjustment found no row at $' + a.amount); continue; }
+    b.revenue = a.to;
+    (b as Booking & { adjusted?: boolean }).adjusted = true;
+  }
+  const nAdj = (PMS_CORRECTIONS[c.client]?.adjust ?? []).length;
+  if (nAdj) c.notes.push(nAdj + ' booking amounts set to the PMS amount (' + PMS_CORRECTIONS[c.client]!.adjust![0].reason + ')');
   for (const d of PMS_CORRECTIONS[c.client]?.drop ?? []) {
     const i = c.bookings.findIndex((b) => Math.abs(b.revenue - d.amount) < 0.005);
     if (i < 0) { c.notes.push('PMS correction found no row at $' + d.amount); continue; }
@@ -315,6 +328,22 @@ function replaceWithPms(c: Collector, rows: PmsRow[]): void {
   }
   c.notes.push('bookings taken from the HG AI PMS (' + next.length + '); ' + updated + ' matched an AM row (codes carried over), ' + (next.length - updated) + ' were missing from the tab');
   c.bookings = next;
+}
+
+// Clients whose booking system reports in another currency (Shawal 2026-12-03:
+// Glasscombe's figures are pounds; convert so totals and ROAS stay in USD).
+// Rate = November 2026 average of the ECB daily GBP/USD reference rate
+// (api.frankfurter.app, 21 business days, range 1.3048-1.3500).
+const CURRENCY: Record<string, { rate: number; note: string }> = {
+  Glasscombe: { rate: 1.3245, note: 'amounts converted from GBP at 1.3245 USD (November 2026 average ECB rate)' },
+};
+function convertCurrency(c: Collector): void {
+  const fx = CURRENCY[c.client];
+  if (!fx) return;
+  const r2 = (n: number) => Math.round(n * fx.rate * 100) / 100;
+  for (const b of c.bookings) { b.revenue = r2(b.revenue); b.discount = r2(b.discount); }
+  for (const d of c.drops) d.revenue = r2(d.revenue);
+  c.notes.push(fx.note);
 }
 
 // Away2PA's code column holds discount names, not codes.
@@ -486,6 +515,7 @@ async function main() {
       applyPmsDrops(c);
       if (spec.client === 'Away2PA') for (const b of c.bookings) { const hit = AWAY2PA_CODES.find(([re]) => re.test(b.code)); b.code = hit ? hit[1] : b.code; }
       if (PMS_REPLACE[spec.client]) replaceWithPms(c, pmsRows);
+      convertCurrency(c);
       results.push(c.result());
     }
   }

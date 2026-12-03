@@ -4,7 +4,7 @@
   "generatedFrom": "November 2026 (revenue + leads from the Client Performance Tracking sheet; Meta metrics from the November snapshot)",
   "totalClients": 45,
   "totals": {
-    "totalDirectBookingRevenue": 2226968.94,
+    "totalDirectBookingRevenue": 2231241.63,
     "totalLeads": 27132
   },
   "clients": [
@@ -670,20 +670,20 @@
     },
     {
       "clientName": "Glasscombe",
-      "note": null,
+      "note": "Revenue is reported in pounds: £15,633 converted to $20,705.69 at 1.3245, the November 2026 average exchange rate.",
       "revenueSource": "client-reporting-sheet",
       "totalDirectBookings": 19,
-      "totalDirectBookingRevenue": 15633,
+      "totalDirectBookingRevenue": 20705.69,
       "totalLeads": 854,
       "leadsSource": "client-reporting-sheet",
       "overallMetaAdSpend": 1158.26,
       "totalBookingsAttributedToMeta": 14,
       "costPerMetaAttributedBooking": 82.73,
-      "avgDirectBookingValue": 822.79,
-      "pctOfBookingValue": 10.31,
-      "directBookingRevenueAttributedToMeta": 11229.75,
+      "avgDirectBookingValue": 1089.77,
+      "pctOfBookingValue": 8.84,
+      "directBookingRevenueAttributedToMeta": 13100.05,
       "metaAttributedRevenueCappedAtTotal": false,
-      "blendedRoas": 9.7,
+      "blendedRoas": 11.31,
       "campaigns": {
         "followers": {
           "spend": 602.18,
@@ -692,10 +692,10 @@
           "instagramTagLeads": 0,
           "totalBookings": 8,
           "costPerBooking": 75.27,
-          "campaignAvgBookingValue": 720.45,
-          "pctOfBookingValue": 10.45,
-          "bookingRevenue": 5763.6,
-          "roas": 9.57
+          "campaignAvgBookingValue": 954.24,
+          "pctOfBookingValue": 7.89,
+          "bookingRevenue": 7633.9,
+          "roas": 12.68
         },
         "retargeting": {
           "spend": 341.61,
@@ -1464,15 +1464,15 @@
     {
       "clientName": "Red White & Blue Views",
       "note": null,
-      "revenueSource": "client-reporting-sheet",
+      "revenueSource": "dashboard-snapshot (sheet revenue not filled)",
       "totalDirectBookings": 12,
-      "totalDirectBookingRevenue": 10467.81,
+      "totalDirectBookingRevenue": 9667.81,
       "totalLeads": 185,
       "leadsSource": "client-reporting-sheet",
       "overallMetaAdSpend": 1358.11,
       "totalBookingsAttributedToMeta": 3,
       "costPerMetaAttributedBooking": 452.7,
-      "avgDirectBookingValue": 872.32,
+      "avgDirectBookingValue": 805.65,
       "pctOfBookingValue": 73.77,
       "directBookingRevenueAttributedToMeta": 1840.97,
       "metaAttributedRevenueCappedAtTotal": false,

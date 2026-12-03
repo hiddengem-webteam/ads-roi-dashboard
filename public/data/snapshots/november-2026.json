@@ -2628,12 +2628,12 @@
                 "purpose": "2 night min",
                 "campaignType": "Followers",
                 "uses": 8,
-                "revenue": 5763.599999999999,
+                "revenue": 7633.900000000001,
                 "guests": [
                   {
                     "name": "Niko Antonopoulos",
                     "email": "nicholas.ant@gmail.com",
-                    "revenue": 862.2,
+                    "revenue": 1141.98,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2641,7 +2641,7 @@
                   {
                     "name": "Lara De paula borges",
                     "email": "laradepaulab@live.com",
-                    "revenue": 628.2,
+                    "revenue": 832.05,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2649,7 +2649,7 @@
                   {
                     "name": "Zaakir Shah",
                     "email": "zaakir1313@icloud.com",
-                    "revenue": 673.2,
+                    "revenue": 891.65,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2657,7 +2657,7 @@
                   {
                     "name": "Ben Critchley",
                     "email": "bencritchley@hotmail.com",
-                    "revenue": 718.2,
+                    "revenue": 951.26,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2665,7 +2665,7 @@
                   {
                     "name": "Alison Pugh",
                     "email": "alison_pugh@hotmail.co.uk",
-                    "revenue": 898.2,
+                    "revenue": 1189.67,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2673,7 +2673,7 @@
                   {
                     "name": "Natassia James",
                     "email": "natassia_1982@yahoo.co.uk",
-                    "revenue": 727.2,
+                    "revenue": 963.18,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2681,7 +2681,7 @@
                   {
                     "name": "Angie Hannigan",
                     "email": "ahannigan65@hotmail.co.uk",
-                    "revenue": 718.2,
+                    "revenue": 951.26,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2689,7 +2689,7 @@
                   {
                     "name": "Darcey Ravenhill",
                     "email": "darceybeau@aol.com",
-                    "revenue": 538.2,
+                    "revenue": 712.85,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2702,12 +2702,12 @@
                 "purpose": "2 night min",
                 "campaignType": "Retarget",
                 "uses": 2,
-                "revenue": 1436.4,
+                "revenue": 1902.52,
                 "guests": [
                   {
                     "name": "Rich lord",
                     "email": "rich.lord@mail.com",
-                    "revenue": 538.2,
+                    "revenue": 712.85,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2715,7 +2715,7 @@
                   {
                     "name": "Harvir Deo",
                     "email": "harv162_@hotmail.co.uk",
-                    "revenue": 898.2,
+                    "revenue": 1189.67,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -2733,7 +2733,7 @@
               }
             ],
             "totalUses": 10,
-            "totalRevenue": 7200,
+            "totalRevenue": 9536.42,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
             "netIncomeWarning": false
@@ -2753,8 +2753,8 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 13079.599999999999,
-            "avgDirectBookingValue": 688.4,
+            "totalRevenue": 17323.97,
+            "avgDirectBookingValue": 911.7878947368422,
             "directBookingCount": 19,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
@@ -5537,12 +5537,12 @@
                 "purpose": "2 night min",
                 "campaignType": "Retarget",
                 "uses": 8,
-                "revenue": 4119.24,
+                "revenue": 3319.24,
                 "guests": [
                   {
                     "name": "Michele Holden",
                     "email": "",
-                    "revenue": 424.43,
+                    "revenue": 324.43,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -5550,7 +5550,7 @@
                   {
                     "name": "Steven Cates",
                     "email": "",
-                    "revenue": 605.38,
+                    "revenue": 505.38,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -5558,7 +5558,7 @@
                   {
                     "name": "Lauren Hicks",
                     "email": "",
-                    "revenue": 424.43,
+                    "revenue": 324.43,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -5566,7 +5566,7 @@
                   {
                     "name": "Elizabeth Gardner Elizabeth Gardner",
                     "email": "",
-                    "revenue": 605.38,
+                    "revenue": 505.38,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -5574,7 +5574,7 @@
                   {
                     "name": "Catherine Verciglio",
                     "email": "",
-                    "revenue": 424.43,
+                    "revenue": 324.43,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -5582,7 +5582,7 @@
                   {
                     "name": "Paul Esposito Paul Esposito",
                     "email": "",
-                    "revenue": 605.38,
+                    "revenue": 505.38,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -5590,7 +5590,7 @@
                   {
                     "name": "Meredith Rehm",
                     "email": "",
-                    "revenue": 424.43,
+                    "revenue": 324.43,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -5598,7 +5598,7 @@
                   {
                     "name": "Teresa Farell Teresa Farell",
                     "email": "",
-                    "revenue": 605.38,
+                    "revenue": 505.38,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -5616,7 +5616,7 @@
               }
             ],
             "totalUses": 8,
-            "totalRevenue": 4119.24,
+            "totalRevenue": 3319.24,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
             "netIncomeWarning": false
@@ -5636,8 +5636,8 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 10467.81,
-            "avgDirectBookingValue": 872.3175,
+            "totalRevenue": 9667.81,
+            "avgDirectBookingValue": 805.6508333333333,
             "directBookingCount": 12,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
@@ -8735,6 +8735,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-03T22:13:39.269Z"
+    "lastProcessed": "2026-12-03T22:43:19.726Z"
   }
 }

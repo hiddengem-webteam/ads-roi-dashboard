@@ -10,9 +10,7 @@
 // revenue comes from the HG AI PMS (27 bookings, $81,904.84) via the snapshot. Dunya Camp has leads (481) but no revenue
 // (ads-only). Sheet figures stand even where they include cancelled bookings
 // (Taberg 5 / $3,542.20, Glasscombe 4 / $2,553.40), per Shawal 2026-12-03.
-// Glasscombe now uses its sheet figure (the AM tab fallback is in the same
-// Cloudbeds currency, so leaving the sheet out never solved the GBP question;
-// currency still to confirm with Charlotte).
+// Glasscombe's sheet figure is in pounds and is converted to USD (see below).
 // Parker Reserve's tab has its header on row 3 (revenue 13,188.84, leads 50).
 import type { ClientReportingFigures } from '@/components/september/septemberReportingSheetData';
 
@@ -31,7 +29,9 @@ export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = 
   'Endless Stays': { directBookingRevenue: 47919.58, newLeads: 1611 },
   'Evergreen Cabins': { directBookingRevenue: 28449.6, newLeads: 1147 },
   'Dunya Camp': { directBookingRevenue: 0, newLeads: 481 },
-  'Glasscombe': { directBookingRevenue: 15633, newLeads: 854 },
+  // Sheet figure is pounds (Shawal 2026-12-03): GBP 15,633 x 1.3245 (November 2026
+  // average ECB rate) = $20,705.69. The converter converts the tab the same way.
+  'Glasscombe': { directBookingRevenue: 20705.69, newLeads: 854 },
   'Gooseberry Lodges': { directBookingRevenue: 23405, newLeads: 285 },
   'Green Springs Inn': { directBookingRevenue: 46517.8, newLeads: 288 },
   'Hiawassee Glamping': { directBookingRevenue: 18960, newLeads: 243 },
@@ -48,7 +48,9 @@ export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = 
   'Paradise Pointe': { directBookingRevenue: 156269.03, newLeads: 1205 },
   'Parker Reserve': { directBookingRevenue: 13188.84, newLeads: 50 },
   'Ponderosa Pines Resort': { directBookingRevenue: 47722.2, newLeads: 669 },
-  'Red White & Blue Views': { directBookingRevenue: 10467.81, newLeads: 185 },
+  // Sheet 10,467.81 counts 8 VIP100 bookings before the $100 discount; per Shawal
+  // 2026-12-03 the PMS figure ($9,667.81) is used (0 = take it from the snapshot).
+  'Red White & Blue Views': { directBookingRevenue: 0, newLeads: 185 },
   'Ridge & Falls': { directBookingRevenue: 6974.64, newLeads: 318 },
   'Selah Place': { directBookingRevenue: 19591, newLeads: 762 },
   'Starlight Haven Hot Springs': { directBookingRevenue: 116963.63, newLeads: 1644 },
