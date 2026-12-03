@@ -330,9 +330,15 @@ export default function Dashboard() {
               Weekly reviews
             </a>
             {currentPeriod?.finalized && isFinal(currentPeriod.finalized) && (
-              <span title={`Numbers signed off ${currentPeriod.finalized.finalizedOn}. Rendered from the frozen snapshot and the Client Performance Tracking sheet.`}>
-                <Badge variant="success">Final</Badge>
-              </span>
+              currentPeriod.finalized.draft ? (
+                <span title={`Draft built ${currentPeriod.finalized.finalizedOn}, not signed off yet: numbers can still change.`}>
+                  <Badge variant="warning">Draft</Badge>
+                </span>
+              ) : (
+                <span title={`Numbers signed off ${currentPeriod.finalized.finalizedOn}. Rendered from the frozen snapshot and the Client Performance Tracking sheet.`}>
+                  <Badge variant="success">Final</Badge>
+                </span>
+              )
             )}
             {/* Period selector (only if multiple periods) */}
             {periods.length > 1 && (
@@ -343,7 +349,7 @@ export default function Dashboard() {
                   className="appearance-none h-9 text-[13px] font-semibold border border-[var(--border-strong)] rounded-[8px] pl-3.5 pr-9 bg-[var(--surface-strong)] text-[var(--foreground)] hover:border-[var(--muted-soft)] cursor-pointer shadow-[var(--shadow-xs)]"
                 >
                   {periods.map((p) => (
-                    <option key={p.id} value={p.id}>{p.label}{p.finalized && isFinal(p.finalized) ? ' · Final' : ''}</option>
+                    <option key={p.id} value={p.id}>{p.label}{p.finalized && isFinal(p.finalized) ? (p.finalized.draft ? ' · Draft' : ' · Final') : ''}</option>
                   ))}
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--muted-soft)]" />

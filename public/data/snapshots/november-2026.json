@@ -161,6 +161,11 @@
         "ghl": ""
       },
       {
+        "name": "Stay Southern Illinois",
+        "pms": "/data/periods/november-2026/xlsx-source/Stay Southern Illinois/PMS data.csv",
+        "ghl": ""
+      },
+      {
         "name": "Stay on 30a",
         "pms": "/data/periods/november-2026/xlsx-source/Stay on 30a/PMS data.csv",
         "ghl": ""
@@ -6043,8 +6048,58 @@
             "purchasesConversionValue": 1696.38
           }
         },
-        "pmsAnalysis": null,
-        "hasPMS": false,
+        "pmsAnalysis": {
+          "clientName": "Stay Southern Illinois",
+          "promoCode": {
+            "codes": [
+              {
+                "code": "WELCOME10",
+                "discount": "10% off",
+                "purpose": "4-night minimum (excluding Oct 20-Nov 5)",
+                "campaignType": "Followers",
+                "uses": 0,
+                "revenue": 0,
+                "guests": []
+              },
+              {
+                "code": "MILITARY5",
+                "discount": "5% off",
+                "purpose": "Military and First Responder discount",
+                "campaignType": "Followers",
+                "uses": 0,
+                "revenue": 0,
+                "guests": []
+              }
+            ],
+            "totalUses": 0,
+            "totalRevenue": 0,
+            "unrecognizedCodes": [],
+            "missingFromPromoSheet": false,
+            "netIncomeWarning": false
+          },
+          "instagram": {
+            "matchCount": 0,
+            "totalRevenue": 0,
+            "matches": [],
+            "hasNoEmail": false,
+            "totalGHLLeads": 0
+          },
+          "facebook": {
+            "matchCount": 0,
+            "totalRevenue": 0,
+            "matches": [],
+            "hasNoEmail": false,
+            "totalGHLLeads": 0
+          },
+          "summary": {
+            "totalRevenue": 9102.289999999997,
+            "avgDirectBookingValue": 650.1635714285712,
+            "directBookingCount": 14,
+            "zeroRevenueCount": 0,
+            "hasSourceColumn": true
+          }
+        },
+        "hasPMS": true,
         "hasGHL": false
       },
       "Starlight Haven Hot Springs": {
@@ -8658,6 +8713,13 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       },
       {
+        "id": "missing-ghl-Stay-Southern-Illinois-",
+        "type": "missing-ghl",
+        "clientName": "Stay Southern Illinois",
+        "message": "Stay Southern Illinois: No GHL data file — lead matching unavailable",
+        "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
+      },
+      {
         "id": "missing-ghl-Stay-on-30a-",
         "type": "missing-ghl",
         "clientName": "Stay on 30a",
@@ -8735,6 +8797,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-03T22:43:19.726Z"
+    "lastProcessed": "2026-12-03T22:53:29.017Z"
   }
 }

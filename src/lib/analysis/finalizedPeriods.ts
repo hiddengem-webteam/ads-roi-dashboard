@@ -31,6 +31,8 @@ export interface FinalizedPeriod {
   notes?: Record<string, string>;
   /** When the month was signed off (Final) or frozen (snapshot only). */
   finalizedOn: string;
+  /** Built with sheet figures but not signed off yet: labelled "Draft" instead of "Final". */
+  draft?: boolean;
 }
 
 export const FINALIZED_PERIODS: FinalizedPeriod[] = [
@@ -44,6 +46,7 @@ export const FINALIZED_PERIODS: FinalizedPeriod[] = [
     sheet: NOVEMBER_REPORTING_SHEET,
     notes: NOVEMBER_CLIENT_NOTES,
     finalizedOn: '2026-12-03',
+    draft: true,
   },
   // DRAFT (built 2026-11-02, not yet signed off): AM sheets + Oct Ads Manager
   // report; tracking-sheet figures partial (see octoberReportingSheetData).

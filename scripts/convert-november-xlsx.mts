@@ -293,6 +293,7 @@ function applyPmsDrops(c: Collector): void {
 const PMS_REPLACE: Record<string, string> = {
   'Home Base': 'Charlotte', 'Away2PA': 'Alicia', 'Cabin Collective': 'Chiara', 'The Preserve': '(no AM tab)',
   'Arca Boutique Hotel': 'Anna', // Shawal 2026-12-03: tracking row was a $6,000 placeholder
+  'Stay Southern Illinois': 'Chiara', // Shawal 2026-12-03: tab is a property summary; Southern Illinois Cabins site bookings only (revenue stays the sheet's)
 };
 interface PmsRow { client: string; external_id: string; booked: string; amount: string; platform: string; guest: string; email: string; code: string }
 function loadPmsRows(): PmsRow[] {

@@ -5,7 +5,8 @@ Dashboard-level changes. The weekly reviews keep their own log in `weekly/Projec
 ## 2026-12-03
 
 - **Client view: "Ads email analysis" and "Organic lead email analysis" removed (Shawal: "since we are not doing this").** Both sections only ever showed the empty "No GHL email-match data" state. They are gone from `PMSAnalysisSection.tsx` (with the matched-email table and types), and the dashboard no longer fetches `/data/ghl-email-matches.json`. `scripts/sync-ghl-email-matches.mts` still runs in predev/prebuild; nothing reads its output now.
-- **November 2026 added as a draft month** (not signed off): seven AM workbooks, the ad-set report pulled from the Meta Marketing API (`scripts/pull-month-ad-report.mts`), tracking-sheet figures, and HG AI PMS bookings for Home Base, Away2PA, Cabin Collective, Arca, The Preserve and Red White & Blue. Glasscombe is converted from GBP. See `src/components/november/`.
+- **Draft label for months not signed off yet.** `FinalizedPeriod.draft` shows an amber "Draft" badge and "· Draft" in the month picker instead of "Final" (November 2026, pushed for the AMs to review before sign-off). Rendering is unchanged.
+- **November 2026 added as a draft month** (not signed off): seven AM workbooks, the ad-set report pulled from the Meta Marketing API (`scripts/pull-month-ad-report.mts`), tracking-sheet figures, and HG AI PMS bookings for Home Base, Away2PA, Cabin Collective, Arca, The Preserve, Red White & Blue and Stay Southern Illinois (booking count only). Glasscombe is converted from GBP. See `src/components/november/`.
 
 ## 2026-11-16
 
