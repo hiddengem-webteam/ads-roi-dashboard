@@ -414,17 +414,22 @@ function sunapee(ws: ExcelJS.Worksheet, c: Collector): void {
 };
 
 /** ResNexus guest export (all-time for Tuxedo) + a package-use list by stay night below it (CGG) or pasted as CSV text (Tuxedo). */
+// Clients whose package-use list (by stay night) counts as code uses for guests
+// who booked in an earlier month (Shawal, 4 Dec 2026: CGG's "Welcome Offer (10%)"
+// lines are the WELCOME10 offer).
+const PACKAGE_PRIOR_USES = new Set<string>(['Columbia Gorge Getaways']);
+
 function resnexusWithPackages(ws: ExcelJS.Worksheet, c: Collector): void {
   const main = readTable(ws, { to: 24 });
   const pkgs = new Map<string, string>(); // res# → package
-  const pkgRows: { res: string; name: string; det: string; amt: number }[] = [];
+  const pkgRows: { res: string; name: string; det: string; amt: number; date: string }[] = [];
   for (const row of main.rows) {
     // CGG: rows below the guest table with Res# | Date | Name | Details | Amount in cols 1-5
     const a = str(row.at(1)), d = str(row.at(4));
-    if (/^\d{4,}$/.test(a) && /package|discount|friends|trade|ambassador/i.test(d)) pkgRows.push({ res: a, name: str(row.at(3)), det: d, amt: num(row.at(5)) });
+    if (/^\d{4,}$/.test(a) && /package|discount|friends|trade|ambassador/i.test(d)) pkgRows.push({ res: a, name: str(row.at(3)), det: d, amt: num(row.at(5)), date: isoDate(row.at(2)) });
     // Tuxedo: the same list pasted as one comma-joined cell
     const m = a.match(/^(\d{4,}),([\d/]+),([^,]*),(.*?),"?\$?([\d,.]+)"?$/);
-    if (m) pkgRows.push({ res: m[1], name: m[3], det: m[4], amt: num(m[5]) });
+    if (m) pkgRows.push({ res: m[1], name: m[3], det: m[4], amt: num(m[5]), date: isoDate(m[2]) });
   }
   for (const p of pkgRows) {
     const code = /welcome offer/i.test(p.det) ? 'WELCOME10' : /vip/i.test(p.det) ? 'VIP10' : '';
@@ -432,14 +437,28 @@ function resnexusWithPackages(ws: ExcelJS.Worksheet, c: Collector): void {
   }
   const others = [...new Set(pkgRows.filter((p) => !/welcome offer|vip/i.test(p.det)).map((p) => p.det.replace(/^Package:\s*/i, '').slice(0, 30)))];
   let matched = 0;
+  const matchedRes = new Set<string>();
   for (const row of main.rows) {
     const first = str(row.get('first name'));
     if (!first || /^\d/.test(first) || first.toLowerCase() === 'res#') continue; // package list rows
     const res = str(row.get('reservation'));
     const code = pkgs.get(res) ?? '';
-    if (c.add({ guest: `${first} ${str(row.get('last name'))}`.trim(), email: str(row.get('email')), revenue: num(row.get('reservation total')), date: isoDate(row.get('reserved on')), code, ref: res }, { dedupeKey: res || undefined }) && code) matched++;
+    if (c.add({ guest: `${first} ${str(row.get('last name'))}`.trim(), email: str(row.get('email')), revenue: num(row.get('reservation total')), date: isoDate(row.get('reserved on')), code, ref: res }, { dedupeKey: res || undefined }) && code) { matched++; matchedRes.add(res); }
   }
-  c.notes.push(`package-use list: ${pkgRows.length} night lines, ${pkgs.size} reservations with Welcome Offer/VIP; ${matched} matched a November booking. Other packages listed (not HG codes): ${others.join('; ') || 'none'}`);
+  // Package uses by guests who booked in an earlier month and stayed in this
+  // one: a $0 code use (counts as an attributed booking, adds no revenue, is
+  // not a direct booking), as for Tuxedo in October (Shawal). Only reservations
+  // with a package line dated in the month; later stays wait for their month.
+  let priorUses = 0;
+  if (PACKAGE_PRIOR_USES.has(c.client)) {
+    for (const [res, code] of pkgs) {
+      if (matchedRes.has(res)) continue;
+      const lines = pkgRows.filter((p) => p.res === res);
+      if (!lines.some((p) => p.date.startsWith(MONTH))) continue;
+      if (c.add({ guest: lines[0].name + ' (prior-month booking)', revenue: 0, code, ref: res }, { keepZero: true, requireMonth: false })) priorUses++;
+    }
+  }
+  c.notes.push(`package-use list: ${pkgRows.length} night lines, ${pkgs.size} reservations with Welcome Offer/VIP; ${matched} matched a November booking; ${priorUses} November stays booked earlier added as $0 code uses. Other packages listed (not HG codes): ${others.join('; ') || 'none'}`);
 };
 
 /** Walden (ResNexus guest export, no reservation # column) + package-use list

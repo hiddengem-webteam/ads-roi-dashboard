@@ -1936,7 +1936,7 @@
                 "discount": "10% off",
                 "purpose": "2 night min",
                 "campaignType": "Followers",
-                "uses": 1,
+                "uses": 3,
                 "revenue": 875,
                 "guests": [
                   {
@@ -1946,6 +1946,22 @@
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Mischa Hurst (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Rebecca Pennoyer (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
                   }
                 ]
               },
@@ -1972,12 +1988,21 @@
                 "discount": "10% off",
                 "purpose": "2 night min",
                 "campaignType": "",
-                "uses": 0,
+                "uses": 1,
                 "revenue": 0,
-                "guests": []
+                "guests": [
+                  {
+                    "name": "Joann Hundtoft (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  }
+                ]
               }
             ],
-            "totalUses": 1,
+            "totalUses": 4,
             "totalRevenue": 875,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
@@ -2001,7 +2026,7 @@
             "totalRevenue": 12275,
             "avgDirectBookingValue": 1115.909090909091,
             "directBookingCount": 11,
-            "zeroRevenueCount": 0,
+            "zeroRevenueCount": 3,
             "hasSourceColumn": true
           }
         },
@@ -8797,6 +8822,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-04T15:08:00.110Z"
+    "lastProcessed": "2026-12-04T17:12:48.046Z"
   }
 }
