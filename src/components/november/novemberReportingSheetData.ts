@@ -5,8 +5,9 @@
 //
 // Signed off 2026-12-04. Rule (Shawal, 4 Dec): every client's direct booking
 // revenue is the client reporting sheet figure (the AMs pull it from their PMS);
-// booking counts and attribution come from the AM tabs / HG AI. One exception:
-// Home Base, whose sheet figure double counts its tab (see below).
+// booking counts and attribution come from the AM tabs / HG AI. Exceptions:
+// Home Base, whose sheet figure double counts its tab (see below), and Arca,
+// whose revenue comes from HG AI's Cloudbeds connection (Shawal, 4 Dec evening).
 // Not in this map: Nature Nooks (no November row, paused until May) and The
 // Preserve (no tracking tab; revenue from HG AI via the snapshot). Dunya Camp has
 // leads (481) but no revenue. Sheet figures stand even where the AM tabs or HG AI
@@ -16,8 +17,11 @@
 import type { ClientReportingFigures } from '@/components/september/septemberReportingSheetData';
 
 export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = {
-  // Arca: Ananya filled the row on 4 Dec (it read $6,000 / 500 placeholders before).
-  'Arca Boutique Hotel': { directBookingRevenue: 84050, newLeads: 164 },
+  // Arca: Ananya filled the row on 4 Dec ($84,050 / 164 leads; it read $6,000 / 500
+  // placeholders before). Per Shawal (4 Dec evening) revenue comes from HG AI's
+  // Cloudbeds connection instead: 27 paid direct bookings, $82,095.30, via the
+  // snapshot (0 = snapshot revenue). Leads stay the sheet's.
+  'Arca Boutique Hotel': { directBookingRevenue: 0, newLeads: 164 },
   'Asheville River Cabins': { directBookingRevenue: 96759.27, newLeads: 1304 },
   // Away2PA and Cabin Collective: booking counts come from HG AI (50 and 30); revenue
   // is the sheet's (HG AI shows $256,871.55 and $56,835.67).
