@@ -15,6 +15,10 @@
 import type { ClientReportingFigures } from '@/components/september/septemberReportingSheetData';
 
 export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = {
+  // Arca: Ananya filled the row on 4 Dec ($84,050 = her tab across all sources /
+  // 164 leads). Revenue stays HG AI's confirmed $82,095.30 (Shawal's call, 0 =
+  // snapshot); leads from the sheet.
+  'Arca Boutique Hotel': { directBookingRevenue: 0, newLeads: 164 },
   'Asheville River Cabins': { directBookingRevenue: 96759.27, newLeads: 1304 },
   // Per Shawal 2026-12-03, Away2PA, Cabin Collective and Home Base use the HG AI
   // PMS bookings (0 = take revenue from the snapshot, which now holds them):
