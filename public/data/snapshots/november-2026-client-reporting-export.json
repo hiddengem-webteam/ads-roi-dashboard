@@ -2157,20 +2157,20 @@
     },
     {
       "clientName": "The Preserve",
-      "note": "Only HiddenGem's funnel campaigns (from 10 November) are counted; the account's other campaigns are run by another agency. Direct bookings come from the booking system connected to HiddenGem AI (17 bookings); guest details are not available there, so no promo-code bookings can be attributed.",
+      "note": "Only HiddenGem's funnel campaigns (from 10 November) are counted; the account's other campaigns are run by another agency. Direct bookings come from the booking system connected to HiddenGem AI (17 bookings). Guest details are not available there, so promo-code bookings cannot be matched; the 2 bookings from the lead campaign were identified in a manual review and are counted at the purchase value Meta reported for that campaign ($1,208.40).",
       "revenueSource": "dashboard-snapshot (not listed in reporting sheet)",
       "totalDirectBookings": 17,
       "totalDirectBookingRevenue": 33934,
       "totalLeads": 898,
       "leadsSource": "meta-lead-campaigns (no sheet row)",
       "overallMetaAdSpend": 8809,
-      "totalBookingsAttributedToMeta": 0,
-      "costPerMetaAttributedBooking": null,
+      "totalBookingsAttributedToMeta": 2,
+      "costPerMetaAttributedBooking": 4404.5,
       "avgDirectBookingValue": 1996.12,
-      "pctOfBookingValue": null,
-      "directBookingRevenueAttributedToMeta": 0,
+      "pctOfBookingValue": 728.98,
+      "directBookingRevenueAttributedToMeta": 1208.4,
       "metaAttributedRevenueCappedAtTotal": false,
-      "blendedRoas": null,
+      "blendedRoas": 0.14,
       "campaigns": {
         "followers": {
           "spend": 3456.94,
@@ -2201,12 +2201,12 @@
           "linkClicks": 5156,
           "leads": 898,
           "costPerLead": 2.33,
-          "totalBookings": 0,
-          "costPerBooking": null,
-          "campaignAvgBookingValue": null,
-          "pctOfBookingValue": null,
-          "bookingRevenue": 0,
-          "roas": null
+          "totalBookings": 2,
+          "costPerBooking": 1045.46,
+          "campaignAvgBookingValue": 604.2,
+          "pctOfBookingValue": 173.03,
+          "bookingRevenue": 1208.4,
+          "roas": 0.58
         }
       }
     },

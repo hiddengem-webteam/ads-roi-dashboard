@@ -5504,8 +5504,8 @@
             "totalGHLLeads": 0
           },
           "facebook": {
-            "matchCount": 0,
-            "totalRevenue": 0,
+            "matchCount": 2,
+            "totalRevenue": 1208.4,
             "matches": [],
             "hasNoEmail": false,
             "totalGHLLeads": 0
@@ -9094,6 +9094,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-04T17:15:38.466Z"
+    "lastProcessed": "2026-12-04T17:26:17.756Z"
   }
 }

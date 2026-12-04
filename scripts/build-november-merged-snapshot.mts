@@ -192,6 +192,21 @@ async function main() {
   if (skippedPms.length) console.log(`PMS tabs skipped (not in Meta report): ${skippedPms.join(', ')}`);
 
   const data = await processAllData(files);
+
+  // Bookings attributed to a campaign by Shawal's manual review where no GHL
+  // email match is possible (HG AI's Brightwild sync carries no guest details).
+  // 4 Dec 2026: The Preserve had 2 bookings from its lead campaign, valued at the
+  // purchase value Meta reported for that campaign ($1,208.40).
+  const MANUAL_LEAD_BOOKINGS: Record<string, { bookings: number; revenue: number }> = {
+    'The Preserve': { bookings: 2, revenue: 1208.4 },
+  };
+  for (const [name, m] of Object.entries(MANUAL_LEAD_BOOKINGS)) {
+    const fb = data.clients[name]?.pmsAnalysis?.facebook;
+    if (!fb) { console.warn('Manual lead bookings: ' + name + ' has no PMS analysis; skipped'); continue; }
+    fb.matchCount += m.bookings;
+    fb.totalRevenue += m.revenue;
+    console.log('Manual lead bookings: ' + name + ' +' + m.bookings + ' bookings, $' + m.revenue);
+  }
   const withPms = Object.values(data.clients).filter((c) => c.pmsAnalysis).length;
   const withFb = Object.values(data.clients).filter((c) => c.facebookStats).length;
   console.log(`Processed ${Object.keys(data.clients).length} clients (${withPms} with PMS, ${withFb} with Meta ads), ${data.flags.length} flags.`);
