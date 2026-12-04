@@ -417,8 +417,8 @@
           "instagramTagLeads": 0,
           "totalBookings": 6,
           "costPerBooking": 100.03,
-          "campaignAvgBookingValue": 145.83,
-          "pctOfBookingValue": 68.59,
+          "campaignAvgBookingValue": 875,
+          "pctOfBookingValue": 11.43,
           "bookingRevenue": 875,
           "roas": 1.46
         },
@@ -2322,8 +2322,8 @@
           "instagramTagLeads": 0,
           "totalBookings": 21,
           "costPerBooking": 28.56,
-          "campaignAvgBookingValue": 239.12,
-          "pctOfBookingValue": 11.94,
+          "campaignAvgBookingValue": 1255.39,
+          "pctOfBookingValue": 2.27,
           "bookingRevenue": 5021.57,
           "roas": 8.37
         },
@@ -2377,8 +2377,8 @@
           "instagramTagLeads": 0,
           "totalBookings": 15,
           "costPerBooking": 20.25,
-          "campaignAvgBookingValue": 43.33,
-          "pctOfBookingValue": 46.73,
+          "campaignAvgBookingValue": 650,
+          "pctOfBookingValue": 3.12,
           "bookingRevenue": 650,
           "roas": 2.14
         },

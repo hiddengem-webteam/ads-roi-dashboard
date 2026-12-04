@@ -3,6 +3,8 @@ import { ClientData } from '@/types';
 export interface CampaignRevenue {
   followers: number;
   followersUses: number;
+  /** Followers uses that carry revenue (excludes $0 uses such as package-list guests who booked in an earlier month): the divisor for an average booking value. */
+  followersPaidUses: number;
   followersDeduped: number;
   retargeting: number;
   retargetingUsesConversionValue: boolean;
@@ -23,6 +25,7 @@ export function computeCampaignRevenue(client: ClientData | null | undefined): C
 
   let followers = 0;
   let followersUses = 0;
+  let followersPaidUses = 0;
   let followersDeduped = 0; // guests moved to New Leads
   for (const code of codes) {
     const ct = code.campaignType.toLowerCase();
@@ -42,6 +45,7 @@ export function computeCampaignRevenue(client: ClientData | null | undefined): C
         }
         followers += guest.revenue;
         followersUses++;
+        followersPaidUses++;
       }
     }
   }
@@ -60,5 +64,5 @@ export function computeCampaignRevenue(client: ClientData | null | undefined): C
   // New Leads: revenue from matched Facebook leads in PMS
   const newLeads = client?.pmsAnalysis?.facebook.totalRevenue ?? 0;
 
-  return { followers, followersUses, followersDeduped, retargeting, retargetingUsesConversionValue, newLeads };
+  return { followers, followersUses, followersPaidUses, followersDeduped, retargeting, retargetingUsesConversionValue, newLeads };
 }

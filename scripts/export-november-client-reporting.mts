@@ -23,12 +23,14 @@ function campaignBlock(
   stats: CampaignStats | null | undefined,
   attributedBookings: number,
   bookingRevenue: number,
-  opts: { includeLeads?: boolean; instagramTagLeads?: number } = {},
+  opts: { includeLeads?: boolean; instagramTagLeads?: number; avgBookings?: number } = {},
 ) {
   if (!stats || (stats.spend === 0 && stats.impressions === 0)) return null;
   const costPerBooking = stats.spend > 0 && attributedBookings > 0 ? stats.spend / attributedBookings : null;
-  const campaignAvgBookingValue = attributedBookings > 0 && bookingRevenue > 0
-    ? bookingRevenue / attributedBookings
+  // Average over bookings that carry revenue ($0 package-list uses excluded).
+  const avgDivisor = opts.avgBookings ?? attributedBookings;
+  const campaignAvgBookingValue = avgDivisor > 0 && bookingRevenue > 0
+    ? bookingRevenue / avgDivisor
     : null;
   const pctOfBookingValue = costPerBooking !== null && campaignAvgBookingValue !== null
     ? round2((costPerBooking / campaignAvgBookingValue) * 100)
@@ -129,6 +131,7 @@ async function main() {
       campaigns: {
         followers: campaignBlock(fb?.followers, cr.followersUses, cr.followers, {
           instagramTagLeads: pms?.instagram.totalGHLLeads ?? 0,
+          avgBookings: cr.followersPaidUses,
         }),
         retargeting: campaignBlock(fb?.retargeting, fb?.retargeting?.purchases ?? 0, cr.retargeting),
         newLeads: campaignBlock(fb?.newLeads, pms?.facebook.matchCount ?? 0, cr.newLeads, { includeLeads: true }),

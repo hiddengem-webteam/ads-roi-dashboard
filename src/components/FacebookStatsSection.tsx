@@ -10,6 +10,7 @@ import { CopyButton } from './ui/CopyButton';
 interface CampaignRevenue {
   followers: number;
   followersUses: number;
+  followersPaidUses?: number;
   followersDeduped: number;
   retargeting: number;
   retargetingUsesConversionValue: boolean;
@@ -39,6 +40,7 @@ function CampaignPanel({
   s,
   bookingRevenue,
   followersUses,
+  followersPaidUses,
   followersDeduped,
   retargetingUsesConversionValue,
   instagramLeads,
@@ -48,6 +50,7 @@ function CampaignPanel({
   s: CampaignStats;
   bookingRevenue: number;
   followersUses?: number;
+  followersPaidUses?: number;
   followersDeduped?: number;
   retargetingUsesConversionValue?: boolean;
   instagramLeads?: LeadAnalysis | null;
@@ -67,7 +70,10 @@ function CampaignPanel({
   // Campaign-specific avg booking value, derived from this campaign's own
   // Booking Revenue ÷ its attributed bookings — not the client-wide PMS
   // average — so the % stays consistent with the Booking Revenue shown above.
-  const campaignAvgBookingValue = attributedBookings > 0 && bookingRevenue > 0 ? bookingRevenue / attributedBookings : null;
+  // Followers: only uses that carry revenue go into the average; $0 uses
+  // (package-list guests who booked earlier) count as bookings, not as $0 stays.
+  const avgDivisor = s.type === 'Followers' && followersPaidUses !== undefined ? followersPaidUses : attributedBookings;
+  const campaignAvgBookingValue = avgDivisor > 0 && bookingRevenue > 0 ? bookingRevenue / avgDivisor : null;
   const pctOfBookingValue =
     costPerBooking !== null && campaignAvgBookingValue !== null
       ? (costPerBooking / campaignAvgBookingValue) * 100
@@ -84,7 +90,7 @@ function CampaignPanel({
       : s.type === 'Retargeting' && s.purchases > 0 && avgDirectBookingValue
       ? `${formatNumber(s.purchases)} FB events × ${formatCurrency(avgDirectBookingValue)} avg booking value (no conversion value reported)`
       : s.type === 'Followers'
-      ? `${followersUses ?? 0} booking${(followersUses ?? 0) !== 1 ? 's' : ''} · From promo code attribution`
+      ? `${followersUses ?? 0} booking${(followersUses ?? 0) !== 1 ? 's' : ''}${followersPaidUses !== undefined && followersPaidUses < (followersUses ?? 0) ? ` (${followersPaidUses} with revenue)` : ''} · From promo code attribution`
       : s.type === 'New Leads' && facebookLeads
       ? `${facebookLeads.matchCount} matched Facebook lead${facebookLeads.matchCount !== 1 ? 's' : ''} from PMS`
       : undefined;
@@ -216,6 +222,7 @@ export default function FacebookStatsSection({ stats, campaignRevenue, instagram
             s={activeStats}
             bookingRevenue={activeRevenue}
             followersUses={campaignRevenue.followersUses}
+            followersPaidUses={campaignRevenue.followersPaidUses}
             followersDeduped={campaignRevenue.followersDeduped}
             retargetingUsesConversionValue={campaignRevenue.retargetingUsesConversionValue}
             instagramLeads={activeTab === 'followers' ? instagramLeads : null}
