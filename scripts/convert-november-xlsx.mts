@@ -190,6 +190,8 @@ const HANDLERS: Record<string, { client: string; am: string; h: Handler } | 'ski
   'Alicia/Selah Place': { client: 'Selah Place', am: 'Alicia', h: flat({ guest: ['guest name'], email: 'email', revenue: 'total paid', date: 'check-in date', code: 'coupon name', discount: 'coupon discount', status: 'status', requireMonth: false }) },
   'Alicia/Green Springs Inn': { client: 'Green Springs Inn', am: 'Alicia', h: flat({ guest: ['guest name'], email: 'email', revenue: 'total paid', date: 'check-in date', code: 'coupon name', discount: 'coupon discount', status: 'status', requireMonth: false }) },
   'Alicia/Hiawassee Glamping': { client: 'Hiawassee Glamping', am: 'Alicia', h: flat({ guest: ['name'], email: 'email', revenue: 'totalamount', date: 'datecreated', code: 'promotioncode' }) },
+  // 4 Dec: Alicia re-exported the tab as "Hiawassee" (Lodgify: Id, Source, PromotionsTotal, Promo Code Name)
+  'Alicia/Hiawassee': { client: 'Hiawassee Glamping', am: 'Alicia', h: flat({ guest: ['name'], email: 'email', revenue: 'totalamount', date: 'datecreated', code: 'promo code name', discount: 'promotionstotal', source: 'source', ref: 'id' }) },
   'Alicia/Gooseberry': { client: 'Gooseberry Lodges', am: 'Alicia', h: flat({ guest: ['first name', 'last name'], email: 'e-mail', revenue: 'payment total', date: 'booked-on date', code: 'promotion code', discount: 'promotional discount' }) },
   'Alicia/Away2PA': {
     client: 'Away2PA', am: 'Alicia', h: flat({
@@ -346,6 +348,12 @@ function convertCurrency(c: Collector): void {
   for (const d of c.drops) d.revenue = r2(d.revenue);
   c.notes.push(fx.note);
 }
+
+// Code names a PMS writes instead of the code itself (Shawal-confirmed meaning):
+// Lodgify labels Hiawassee's $50 welcome offer "HiddenGem Promo Code" (WELCOME50).
+const CODE_ALIASES: Record<string, Record<string, string>> = {
+  'Hiawassee Glamping': { 'HIDDENGEM PROMO CODE': 'WELCOME50' },
+};
 
 // Away2PA's code column holds discount names, not codes.
 const AWAY2PA_CODES: [RegExp, string][] = [[/welcome offer/i, 'WELCOME100'], [/welcome ?back/i, 'WELCOMEBACK10']];
@@ -552,6 +560,7 @@ async function main() {
       spec.h(ws, c);
       applyPmsDrops(c);
       if (spec.client === 'Away2PA') for (const b of c.bookings) { const hit = AWAY2PA_CODES.find(([re]) => re.test(b.code)); b.code = hit ? hit[1] : b.code; }
+      for (const b of c.bookings) { const a = CODE_ALIASES[spec.client]?.[b.code]; if (a) b.code = a; }
       if (PMS_REPLACE[spec.client]) replaceWithPms(c, pmsRows);
       convertCurrency(c);
       results.push(c.result());

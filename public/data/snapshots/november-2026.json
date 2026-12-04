@@ -3403,9 +3403,34 @@
                 "discount": "$50 off",
                 "purpose": "New Leads- 2 night miniumum",
                 "campaignType": "Followers",
-                "uses": 0,
-                "revenue": 0,
-                "guests": []
+                "uses": 3,
+                "revenue": 2958.51,
+                "guests": [
+                  {
+                    "name": "Booking.com Chris Gardner",
+                    "email": "welcome@hiawasseeglamping.com",
+                    "revenue": 857.26,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Audra Rauton",
+                    "email": "audraperry@yahoo.com",
+                    "revenue": 1291.55,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Jena Dotson",
+                    "email": "jenadotson@gmail.com",
+                    "revenue": 809.7,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  }
+                ]
               },
               {
                 "code": "WELCOMEBACK10",
@@ -3426,8 +3451,8 @@
                 "guests": []
               }
             ],
-            "totalUses": 0,
-            "totalRevenue": 0,
+            "totalUses": 3,
+            "totalRevenue": 2958.51,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
             "netIncomeWarning": false
@@ -3447,9 +3472,9 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 5589.87,
-            "avgDirectBookingValue": 798.5528571428571,
-            "directBookingCount": 7,
+            "totalRevenue": 6447.13,
+            "avgDirectBookingValue": 805.89125,
+            "directBookingCount": 8,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
           }
@@ -9094,6 +9119,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-04T17:26:17.756Z"
+    "lastProcessed": "2026-12-04T18:43:21.197Z"
   }
 }
