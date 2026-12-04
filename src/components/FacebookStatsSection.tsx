@@ -17,6 +17,7 @@ interface CampaignRevenue {
   retargetingBookings?: number;
   retargetingFromCodes?: boolean;
   retargetingCodes?: string[];
+  retargetingOverride?: { bookings: number; revenue: number; basis: string };
   newLeads: number;
 }
 
@@ -48,6 +49,7 @@ function CampaignPanel({
   retargetingUsesConversionValue,
   retargetingCodeBookings,
   retargetingCodes,
+  retargetingOverride,
   instagramLeads,
   facebookLeads,
   avgDirectBookingValue,
@@ -61,6 +63,8 @@ function CampaignPanel({
   /** Set when Retargeting is counted from promo code uses instead of Meta purchase events. */
   retargetingCodeBookings?: number;
   retargetingCodes?: string[];
+  /** Set when only part of Meta's purchases are counted for this client. */
+  retargetingOverride?: { bookings: number; revenue: number; basis: string };
   instagramLeads?: LeadAnalysis | null;
   facebookLeads?: LeadAnalysis | null;
   avgDirectBookingValue?: number;
@@ -70,7 +74,7 @@ function CampaignPanel({
   // Attributed booking count per campaign type
   const attributedBookings =
     s.type === 'Followers' ? (followersUses ?? 0)
-    : s.type === 'Retargeting' ? (retargetingCodeBookings ?? s.purchases)
+    : s.type === 'Retargeting' ? (retargetingCodeBookings ?? retargetingOverride?.bookings ?? s.purchases)
     : (facebookLeads?.matchCount ?? 0);
   const retargetingFromCodes = s.type === 'Retargeting' && retargetingCodeBookings !== undefined;
   const retargetingCodeLabel = retargetingCodes && retargetingCodes.length ? retargetingCodes.join(', ') : 'retargeting code';
@@ -94,8 +98,11 @@ function CampaignPanel({
   // tiles instead of showing empty "—" placeholders.
   const hasBookingData = attributedBookings > 0 || bookingRevenue > 0;
 
+  const retargetingOverridden = s.type === 'Retargeting' && !retargetingFromCodes && !!retargetingOverride;
   const bookingRevenueSub =
-    retargetingFromCodes
+    retargetingOverridden
+      ? `${retargetingOverride!.bookings} of ${formatNumber(s.purchases)} Facebook Ads Manager purchase events (${formatCurrency(s.purchasesConversionValue)}); ${retargetingOverride!.basis}`
+      : retargetingFromCodes
       ? `${attributedBookings} booking${attributedBookings !== 1 ? 's' : ''} · From ${retargetingCodeLabel} promo code attribution`
       : s.type === 'Retargeting' && retargetingUsesConversionValue
       ? 'Facebook Ads Manager purchase conversion value'
@@ -110,6 +117,7 @@ function CampaignPanel({
   const totalBookingsSub =
     s.type === 'Followers' ? 'Promo code attributions'
     : retargetingFromCodes ? `${retargetingCodeLabel} promo code uses (Meta reported no purchases)`
+    : retargetingOverridden ? `Facebook Ads Manager purchase events counted for this site`
     : s.type === 'Retargeting' ? 'Facebook Ads Manager purchase events'
     : 'Matched Facebook leads from PMS';
 
@@ -240,6 +248,7 @@ export default function FacebookStatsSection({ stats, campaignRevenue, instagram
             retargetingUsesConversionValue={campaignRevenue.retargetingUsesConversionValue}
             retargetingCodeBookings={campaignRevenue.retargetingFromCodes ? campaignRevenue.retargetingBookings : undefined}
             retargetingCodes={campaignRevenue.retargetingCodes}
+            retargetingOverride={campaignRevenue.retargetingOverride}
             instagramLeads={activeTab === 'followers' ? instagramLeads : null}
             facebookLeads={activeTab === 'newLeads' ? facebookLeads : null}
             avgDirectBookingValue={avgDirectBookingValue}

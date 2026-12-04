@@ -14,6 +14,8 @@ export interface CampaignRevenue {
   retargetingFromCodes: boolean;
   /** The Retarget-type codes counted when retargetingFromCodes (e.g. ['VIP10']). */
   retargetingCodes: string[];
+  /** Set when client.retargetingOverride replaced Meta's full purchase figures. */
+  retargetingOverride?: { bookings: number; revenue: number; basis: string };
   newLeads: number;
 }
 
@@ -92,12 +94,22 @@ export function computeCampaignRevenue(client: ClientData | null | undefined): C
     }
   }
 
+  // Opt-in per client and month: only part of Meta's purchases belong to this
+  // client's scope (e.g. a pixel shared with the client's other brand sites).
+  const retargetingOverride = client?.retargetingOverride;
+  if (retargetingOverride && !retargetingFromCodes) {
+    retargeting = retargetingOverride.revenue;
+    retargetingBookings = retargetingOverride.bookings;
+    retargetingUsesConversionValue = true;
+  }
+
   // New Leads: revenue from matched Facebook leads in PMS
   const newLeads = client?.pmsAnalysis?.facebook.totalRevenue ?? 0;
 
   return {
     followers, followersUses, followersPaidUses, followersDeduped,
     retargeting, retargetingUsesConversionValue, retargetingBookings, retargetingFromCodes, retargetingCodes,
+    retargetingOverride: retargetingOverride && !retargetingFromCodes ? retargetingOverride : undefined,
     newLeads,
   };
 }

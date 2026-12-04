@@ -218,6 +218,28 @@ async function main() {
     c.retargetingFromPromoCodes = true;
     console.log('Retargeting from promo codes: ' + name);
   }
+  // Only part of Meta's retargeting purchases belong to the client's scope.
+  // 4 Dec 2026 (Chiara asked, Shawal decided): Stay Southern Illinois's pixel also
+  // runs on Shawnee Forest Cabins, Woodland Cabins and OwnerRez direct bookings, but
+  // the ROI covers the Southern Illinois Cabins site only. Meta's 14 purchases
+  // ($9,300.84) matched to HG AI bookings by conversion day and amount: 7 ($5,076.79)
+  // are bookings outside the site (Woodland 579.65 / 827.75 / 397.87, Shawnee
+  // 458.06 / 480.52 / 1777.20 vs PMS 1807.20, direct 555.74) and are left out; 2
+  // match SIC bookings (603.66, 545.29) and 5 on 1 and 16 Nov ($1,495.05 + $1,580.05)
+  // could not be tied to one site, so they stay in.
+  const RETARGETING_OVERRIDES: Record<string, { bookings: number; revenue: number; basis: string }> = {
+    'Stay Southern Illinois': {
+      bookings: 7,
+      revenue: 4224.05,
+      basis: "the other 7 match bookings on the client's other brand sites",
+    },
+  };
+  for (const [name, o] of Object.entries(RETARGETING_OVERRIDES)) {
+    const c = data.clients[name];
+    if (!c?.facebookStats?.retargeting) { console.warn('Retargeting override: ' + name + ' has no retargeting stats; skipped'); continue; }
+    c.retargetingOverride = o;
+    console.log('Retargeting override: ' + name + ' ' + o.bookings + ' bookings, $' + o.revenue + ' (Meta: ' + c.facebookStats.retargeting.purchases + ', $' + c.facebookStats.retargeting.purchasesConversionValue + ')');
+  }
   const withPms = Object.values(data.clients).filter((c) => c.pmsAnalysis).length;
   const withFb = Object.values(data.clients).filter((c) => c.facebookStats).length;
   console.log(`Processed ${Object.keys(data.clients).length} clients (${withPms} with PMS, ${withFb} with Meta ads), ${data.flags.length} flags.`);

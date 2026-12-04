@@ -178,4 +178,11 @@ export interface ClientData {
    * (Gooseberry Lodges, November 2026).
    */
   retargetingFromPromoCodes?: boolean;
+  /**
+   * Retargeting bookings and revenue to count instead of Meta's full purchase figures,
+   * when only part of them belong to this client's scope (Stay Southern Illinois,
+   * November 2026: the shared pixel also reports bookings on the client's other brand
+   * sites). Meta's raw stats stay in facebookStats. Set in the snapshot build.
+   */
+  retargetingOverride?: { bookings: number; revenue: number; basis: string };
 }
