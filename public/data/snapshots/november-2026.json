@@ -397,8 +397,8 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 81904.83999999997,
-            "avgDirectBookingValue": 3033.5125925925913,
+            "totalRevenue": 82095.29999999997,
+            "avgDirectBookingValue": 3040.5666666666657,
             "directBookingCount": 27,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
@@ -1217,9 +1217,9 @@
                 "revenue": 22900.649999999998,
                 "guests": [
                   {
-                    "name": "Brian Mauerman",
-                    "email": "brian.mauerman@gmail.com",
-                    "revenue": 1193.4,
+                    "name": "Jacqueline Stout",
+                    "email": "jackie.b.stout@gmail.com",
+                    "revenue": 776.52,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1233,9 +1233,17 @@
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Cheng Iao",
-                    "email": "wilsoniao51@gmail.com",
-                    "revenue": 760.32,
+                    "name": "Denys Chumak",
+                    "email": "denyadenidenis@gmail.com",
+                    "revenue": 3396.93,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Brian Mauerman",
+                    "email": "brian.mauerman@gmail.com",
+                    "revenue": 1193.4,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1249,17 +1257,17 @@
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Denys Chumak",
-                    "email": "denyadenidenis@gmail.com",
-                    "revenue": 3396.93,
+                    "name": "Cody Smith",
+                    "email": "cody.smit16@gmail.com",
+                    "revenue": 2473.2,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Daniel Bringas Medina",
-                    "email": "dbringas.medina@gmail.com",
-                    "revenue": 925.56,
+                    "name": "Brian Patrick",
+                    "email": "bpat.plus@gmail.com",
+                    "revenue": 2882.52,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1273,9 +1281,9 @@
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Jacqueline Stout",
-                    "email": "jackie.b.stout@gmail.com",
-                    "revenue": 776.52,
+                    "name": "Cheng Iao",
+                    "email": "wilsoniao51@gmail.com",
+                    "revenue": 760.32,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1284,6 +1292,38 @@
                     "name": "Ryan Spence",
                     "email": "ryan.spence.406@gmail.com",
                     "revenue": 936.36,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Daniel Bringas Medina",
+                    "email": "dbringas.medina@gmail.com",
+                    "revenue": 925.56,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Austin Anderson",
+                    "email": "anderson77767@gmail.com",
+                    "revenue": 818.64,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Leslie Jimenez",
+                    "email": "leslie_jimenez1603@yahoo.com",
+                    "revenue": 962.28,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Viridiana Rosales",
+                    "email": "viri.rosales.vr@gmail.com",
+                    "revenue": 591.84,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1305,49 +1345,9 @@
                     "isZeroRevenue": false
                   },
                   {
-                    "name": "Austin Anderson",
-                    "email": "anderson77767@gmail.com",
-                    "revenue": 818.64,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Brian Patrick",
-                    "email": "bpat.plus@gmail.com",
-                    "revenue": 2882.52,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Viridiana Rosales",
-                    "email": "viri.rosales.vr@gmail.com",
-                    "revenue": 591.84,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
                     "name": "Hank Mastain",
                     "email": "hmastain@gmail.com",
                     "revenue": 750.6,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Leslie Jimenez",
-                    "email": "leslie_jimenez1603@yahoo.com",
-                    "revenue": 962.28,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Cody Smith",
-                    "email": "cody.smit16@gmail.com",
-                    "revenue": 2473.2,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1363,9 +1363,9 @@
                 "revenue": 8412.99,
                 "guests": [
                   {
-                    "name": "Anna Iapryntseva",
-                    "email": "an4itos22@gmail.com",
-                    "revenue": 756,
+                    "name": "Tyler Dodge",
+                    "email": "tyler.b.dodge@gmail.com",
+                    "revenue": 1040.04,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1387,6 +1387,14 @@
                     "isZeroRevenue": false
                   },
                   {
+                    "name": "Anna Iapryntseva",
+                    "email": "an4itos22@gmail.com",
+                    "revenue": 756,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": false
+                  },
+                  {
                     "name": "Trystan Burkhardt",
                     "email": "tburkhardt34@gmail.com",
                     "revenue": 652.32,
@@ -1398,14 +1406,6 @@
                     "name": "Jose Alveno",
                     "email": "josealveno@gmail.com",
                     "revenue": 503.28,
-                    "confidence": "high",
-                    "confidenceReason": "Explicit code in PMS",
-                    "isZeroRevenue": false
-                  },
-                  {
-                    "name": "Tyler Dodge",
-                    "email": "tyler.b.dodge@gmail.com",
-                    "revenue": 1040.04,
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
@@ -1443,8 +1443,8 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 38072.229999999996,
-            "avgDirectBookingValue": 1410.0825925925924,
+            "totalRevenue": 38072.22999999999,
+            "avgDirectBookingValue": 1410.0825925925922,
             "directBookingCount": 27,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
@@ -3686,8 +3686,8 @@
             "totalGHLLeads": 0
           },
           "summary": {
-            "totalRevenue": 151422.89000000004,
-            "avgDirectBookingValue": 2703.9801785714294,
+            "totalRevenue": 149582.32000000004,
+            "avgDirectBookingValue": 2671.1128571428576,
             "directBookingCount": 56,
             "zeroRevenueCount": 0,
             "hasSourceColumn": true
@@ -8797,6 +8797,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-03T22:53:29.017Z"
+    "lastProcessed": "2026-12-04T15:08:00.110Z"
   }
 }

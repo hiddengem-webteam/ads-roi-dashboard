@@ -7,7 +7,7 @@
 // DRAFT. Not in this map yet: Nature Nooks (no November row).
 // Arca Boutique Hotel is left out on purpose: its row reads $6,000 /
 // 500 leads dated 27 Nov (round placeholder figures); per Shawal 2026-12-03 its
-// revenue comes from the HG AI PMS (27 bookings, $81,904.84) via the snapshot. Dunya Camp has leads (481) but no revenue
+// revenue comes from the HG AI PMS (27 bookings, $82,095.30 re-read 4 Dec) via the snapshot. Dunya Camp has leads (481) but no revenue
 // (ads-only). Sheet figures stand even where they include cancelled bookings
 // (Taberg 5 / $3,542.20, Glasscombe 4 / $2,553.40), per Shawal 2026-12-03.
 // Glasscombe's sheet figure is in pounds and is converted to USD (see below).
@@ -42,7 +42,8 @@ export const NOVEMBER_REPORTING_SHEET: Record<string, ClientReportingFigures> = 
   'Hiawassee Glamping': { directBookingRevenue: 18960, newLeads: 243 },
   // Sheet reads 285,306.45 = the tab's 50 rows (142,357.05) + the tab's 'Total
   // (USD)' row (142,949.40) again: a double count. Now the HG AI PMS bookings:
-  // 56 / $151,422.89 (Hopper and owner stays excluded).
+  // 56 / $149,582.32 (Hopper and owner stays excluded; re-read 4 Dec, one
+  // booking reduced in Guesty from $19,935.54 to $18,094.97).
   'Home Base': { directBookingRevenue: 0, newLeads: 172 },
   'Inspired Retreats': { directBookingRevenue: 47230.75, newLeads: 394 },
   'Little River Landing': { directBookingRevenue: 2436.3, newLeads: 116 },
