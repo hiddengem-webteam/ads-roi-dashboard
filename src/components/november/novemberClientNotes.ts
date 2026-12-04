@@ -4,10 +4,10 @@
 // sheet ("Launched new RT Ads" etc.) are internal and left out.
 export const NOVEMBER_CLIENT_NOTES: Record<string, string> = {
   'Nine Pines Retreats': 'Ads started on 25 November, so only the last six days of the month had ads running; the direct booking revenue covers the whole month.',
-  'Stay Southern Illinois': 'The booking count comes from the booking system connected to HiddenGem AI (14 bookings on the Southern Illinois Cabins site); the direct booking revenue is the client reporting sheet figure. Attributed revenue comes from Meta-reported retargeting purchases only.',
+  'Stay Southern Illinois': 'Revenue is the client reporting sheet figure for the Southern Illinois Cabins site only; the 14 bookings come from the booking system connected to HiddenGem AI for that site. No promo codes are recorded, so attributed revenue is Meta\'s reported retargeting purchases (14, $9,300.84), capped at the site\'s revenue. October\'s booking count (80) came from an export covering the client\'s other brands too, so the change vs October is not like-for-like.',
   'Cabin Collective': 'Direct bookings come from the booking system connected to HiddenGem AI (30 bookings), which includes 5 bookings the monthly booking ledger did not list.',
   'The Preserve': 'Only HiddenGem\'s funnel campaigns (from 10 November) are counted; the account\'s other campaigns are run by another agency. Direct bookings come from the booking system connected to HiddenGem AI (17 bookings); guest details are not available there, so no promo-code bookings can be attributed.',
-  'Dunya Camp': 'Only HiddenGem\'s funnel campaigns (from 16 November) are counted; the client\'s own campaigns in the account are excluded. No booking data for November yet, so ad spend is shown without revenue.',
+  'Dunya Camp': 'No data for November: no booking data was received for Dunya Camp, so bookings, revenue and Meta attribution are blank. Spend counts only HiddenGem\'s funnel campaigns (from 16 November); the client\'s own campaigns in the account are excluded.',
   'Arca Boutique Hotel': 'Direct bookings come from the booking system connected to HiddenGem AI (27 bookings across website, phone, email and walk-in reservations); no promo codes were recorded.',
   'Glasscombe': 'Revenue is reported in pounds: £15,633 converted to $20,705.69 at 1.3245, the November 2026 average exchange rate.',
   'Nature Nooks': 'No booking data for November yet; ad spend is shown without revenue.',

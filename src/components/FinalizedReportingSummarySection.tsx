@@ -292,6 +292,16 @@ export default function FinalizedReportingSummarySection({
           trend={trend('leads')}
         />
       </div>
+
+      {/* How the change lines are worked out (Shawal, 4 Dec 2026: "mention that on the ROI dashboard"). */}
+      {history && history.length >= 2 && (
+        <p className="text-[12px] text-[var(--muted-soft)] leading-relaxed px-1">
+          <span className="font-semibold text-[var(--muted)]">How the ▲/▼ changes are calculated:</span> each card is compared with the same
+          client&apos;s previous month on this dashboard, as (this month − previous month) ÷ previous month. Green is the better direction; for spend
+          and costs a drop is green. &quot;No prior-month figure&quot; means one of the two months has no value. A change can also come from a different
+          data source between the two months (see the note at the top when there is one), not only from performance.
+        </p>
+      )}
     </div>
   );
 }
