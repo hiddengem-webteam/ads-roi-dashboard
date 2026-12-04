@@ -57,7 +57,7 @@ export function computeClientMonthMetrics(client: ClientData | null | undefined,
   const bookings = pms?.directBookingCount ?? 0;
   const attributedBookingsRaw =
     (followersRan ? campaignRevenue.followersUses : 0) +
-    (retargetingRan ? fb?.retargeting?.purchases ?? 0 : 0) +
+    (retargetingRan ? campaignRevenue.retargetingBookings : 0) +
     (newLeadsRan ? client.pmsAnalysis?.facebook.matchCount ?? 0 : 0);
   const attributedBookings = bookings > 0 ? Math.min(attributedBookingsRaw, bookings) : attributedBookingsRaw;
 

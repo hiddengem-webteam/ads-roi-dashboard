@@ -14,6 +14,9 @@ interface CampaignRevenue {
   followersDeduped: number;
   retargeting: number;
   retargetingUsesConversionValue: boolean;
+  retargetingBookings?: number;
+  retargetingFromCodes?: boolean;
+  retargetingCodes?: string[];
   newLeads: number;
 }
 
@@ -43,6 +46,8 @@ function CampaignPanel({
   followersPaidUses,
   followersDeduped,
   retargetingUsesConversionValue,
+  retargetingCodeBookings,
+  retargetingCodes,
   instagramLeads,
   facebookLeads,
   avgDirectBookingValue,
@@ -53,6 +58,9 @@ function CampaignPanel({
   followersPaidUses?: number;
   followersDeduped?: number;
   retargetingUsesConversionValue?: boolean;
+  /** Set when Retargeting is counted from promo code uses instead of Meta purchase events. */
+  retargetingCodeBookings?: number;
+  retargetingCodes?: string[];
   instagramLeads?: LeadAnalysis | null;
   facebookLeads?: LeadAnalysis | null;
   avgDirectBookingValue?: number;
@@ -62,8 +70,10 @@ function CampaignPanel({
   // Attributed booking count per campaign type
   const attributedBookings =
     s.type === 'Followers' ? (followersUses ?? 0)
-    : s.type === 'Retargeting' ? s.purchases
+    : s.type === 'Retargeting' ? (retargetingCodeBookings ?? s.purchases)
     : (facebookLeads?.matchCount ?? 0);
+  const retargetingFromCodes = s.type === 'Retargeting' && retargetingCodeBookings !== undefined;
+  const retargetingCodeLabel = retargetingCodes && retargetingCodes.length ? retargetingCodes.join(', ') : 'retargeting code';
 
   const costPerBooking = attributedBookings > 0 && s.spend > 0 ? s.spend / attributedBookings : null;
 
@@ -85,7 +95,9 @@ function CampaignPanel({
   const hasBookingData = attributedBookings > 0 || bookingRevenue > 0;
 
   const bookingRevenueSub =
-    s.type === 'Retargeting' && retargetingUsesConversionValue
+    retargetingFromCodes
+      ? `${attributedBookings} booking${attributedBookings !== 1 ? 's' : ''} · From ${retargetingCodeLabel} promo code attribution`
+      : s.type === 'Retargeting' && retargetingUsesConversionValue
       ? 'Facebook Ads Manager purchase conversion value'
       : s.type === 'Retargeting' && s.purchases > 0 && avgDirectBookingValue
       ? `${formatNumber(s.purchases)} FB events × ${formatCurrency(avgDirectBookingValue)} avg booking value (no conversion value reported)`
@@ -97,6 +109,7 @@ function CampaignPanel({
 
   const totalBookingsSub =
     s.type === 'Followers' ? 'Promo code attributions'
+    : retargetingFromCodes ? `${retargetingCodeLabel} promo code uses (Meta reported no purchases)`
     : s.type === 'Retargeting' ? 'Facebook Ads Manager purchase events'
     : 'Matched Facebook leads from PMS';
 
@@ -225,6 +238,8 @@ export default function FacebookStatsSection({ stats, campaignRevenue, instagram
             followersPaidUses={campaignRevenue.followersPaidUses}
             followersDeduped={campaignRevenue.followersDeduped}
             retargetingUsesConversionValue={campaignRevenue.retargetingUsesConversionValue}
+            retargetingCodeBookings={campaignRevenue.retargetingFromCodes ? campaignRevenue.retargetingBookings : undefined}
+            retargetingCodes={campaignRevenue.retargetingCodes}
             instagramLeads={activeTab === 'followers' ? instagramLeads : null}
             facebookLeads={activeTab === 'newLeads' ? facebookLeads : null}
             avgDirectBookingValue={avgDirectBookingValue}

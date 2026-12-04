@@ -3016,7 +3016,8 @@
           }
         },
         "hasPMS": true,
-        "hasGHL": false
+        "hasGHL": false,
+        "retargetingFromPromoCodes": true
       },
       "Green Springs Inn": {
         "name": "Green Springs Inn",
@@ -9119,6 +9120,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-04T18:43:21.197Z"
+    "lastProcessed": "2026-12-04T18:49:08.605Z"
   }
 }

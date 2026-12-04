@@ -9,6 +9,8 @@ interface CampaignRevenue {
   followers: number;
   followersUses: number;
   retargeting: number;
+  /** Meta purchase events, or retargeting code uses when the client is flagged for it. */
+  retargetingBookings: number;
   newLeads: number;
 }
 
@@ -168,7 +170,7 @@ export default function FinalizedReportingSummarySection({
 
   const metaAttributedBookingsRaw =
     (followersRan ? campaignRevenue.followersUses : 0) +
-    (retargetingRan ? facebookStats?.retargeting?.purchases ?? 0 : 0) +
+    (retargetingRan ? campaignRevenue.retargetingBookings : 0) +
     (newLeadsRan ? facebookLeads?.matchCount ?? 0 : 0);
   const metaAttributedBookings = bookingCount > 0
     ? Math.min(metaAttributedBookingsRaw, bookingCount)

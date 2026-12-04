@@ -92,7 +92,7 @@ async function main() {
 
     const metaAttributedBookingsRaw =
       (followersRan ? cr.followersUses : 0) +
-      (retargetingRan ? fb?.retargeting?.purchases ?? 0 : 0) +
+      (retargetingRan ? cr.retargetingBookings : 0) +
       (newLeadsRan ? pms?.facebook.matchCount ?? 0 : 0);
     const metaAttributedBookings = bookingCount > 0
       ? Math.min(metaAttributedBookingsRaw, bookingCount)
@@ -133,7 +133,7 @@ async function main() {
           instagramTagLeads: pms?.instagram.totalGHLLeads ?? 0,
           avgBookings: cr.followersPaidUses,
         }),
-        retargeting: campaignBlock(fb?.retargeting, fb?.retargeting?.purchases ?? 0, cr.retargeting),
+        retargeting: campaignBlock(fb?.retargeting, cr.retargetingBookings, cr.retargeting),
         newLeads: campaignBlock(fb?.newLeads, pms?.facebook.matchCount ?? 0, cr.newLeads, { includeLeads: true }),
       },
     };

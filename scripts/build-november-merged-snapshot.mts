@@ -207,6 +207,17 @@ async function main() {
     fb.totalRevenue += m.revenue;
     console.log('Manual lead bookings: ' + name + ' +' + m.bookings + ' bookings, $' + m.revenue);
   }
+  // Retargeting counted from Retarget-type code uses where Meta reports no
+  // attributed purchases. 4 Dec 2026: Alicia confirmed Gooseberry's 4 VIP10
+  // bookings ($1,273.96) from the PMS; its Purchase events carry no guest
+  // details, so Meta attributes none.
+  const RETARGETING_FROM_PROMO_CODES = ['Gooseberry Lodges'];
+  for (const name of RETARGETING_FROM_PROMO_CODES) {
+    const c = data.clients[name];
+    if (!c?.pmsAnalysis) { console.warn('Retargeting from codes: ' + name + ' has no PMS analysis; skipped'); continue; }
+    c.retargetingFromPromoCodes = true;
+    console.log('Retargeting from promo codes: ' + name);
+  }
   const withPms = Object.values(data.clients).filter((c) => c.pmsAnalysis).length;
   const withFb = Object.values(data.clients).filter((c) => c.facebookStats).length;
   console.log(`Processed ${Object.keys(data.clients).length} clients (${withPms} with PMS, ${withFb} with Meta ads), ${data.flags.length} flags.`);

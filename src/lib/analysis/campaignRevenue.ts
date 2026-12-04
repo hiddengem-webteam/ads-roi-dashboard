@@ -8,6 +8,12 @@ export interface CampaignRevenue {
   followersDeduped: number;
   retargeting: number;
   retargetingUsesConversionValue: boolean;
+  /** Retargeting bookings: Meta purchase events, or code uses when retargetingFromCodes. */
+  retargetingBookings: number;
+  /** Retargeting counted from Retarget-type promo code uses (client.retargetingFromPromoCodes). */
+  retargetingFromCodes: boolean;
+  /** The Retarget-type codes counted when retargetingFromCodes (e.g. ['VIP10']). */
+  retargetingCodes: string[];
   newLeads: number;
 }
 
@@ -56,13 +62,42 @@ export function computeCampaignRevenue(client: ClientData | null | undefined): C
   const avgBookingValue = client?.pmsAnalysis?.summary.avgDirectBookingValue ?? 0;
   const retargetingPurchases = client?.facebookStats?.retargeting?.purchases ?? 0;
   const retargetingConversionValue = client?.facebookStats?.retargeting?.purchasesConversionValue ?? 0;
-  const retargetingUsesConversionValue = retargetingConversionValue > 0;
-  const retargeting = retargetingUsesConversionValue
+  let retargetingUsesConversionValue = retargetingConversionValue > 0;
+  let retargeting = retargetingUsesConversionValue
     ? retargetingConversionValue
     : retargetingPurchases * avgBookingValue;
+  let retargetingBookings = retargetingPurchases;
+
+  // Opt-in per client and month (set in the snapshot build): when Meta reports no
+  // attributed purchases, count the Retarget-type code uses (VIP10 etc.) instead,
+  // the same way Followers counts its codes. Guests already matched to New Leads
+  // stay there.
+  const retargetingFromCodes = !!client?.retargetingFromPromoCodes;
+  const retargetingCodes: string[] = [];
+  if (retargetingFromCodes) {
+    retargeting = 0;
+    retargetingBookings = 0;
+    retargetingUsesConversionValue = false;
+    for (const code of codes) {
+      if (!code.campaignType.toLowerCase().includes('retarget')) continue;
+      let counted = 0;
+      for (const guest of code.guests) {
+        const email = guest.email?.toLowerCase().trim();
+        if (!guest.isZeroRevenue && email && fbLeadEmailSet.has(email)) continue;
+        if (!guest.isZeroRevenue) retargeting += guest.revenue;
+        retargetingBookings++;
+        counted++;
+      }
+      if (counted > 0) retargetingCodes.push(code.code);
+    }
+  }
 
   // New Leads: revenue from matched Facebook leads in PMS
   const newLeads = client?.pmsAnalysis?.facebook.totalRevenue ?? 0;
 
-  return { followers, followersUses, followersPaidUses, followersDeduped, retargeting, retargetingUsesConversionValue, newLeads };
+  return {
+    followers, followersUses, followersPaidUses, followersDeduped,
+    retargeting, retargetingUsesConversionValue, retargetingBookings, retargetingFromCodes, retargetingCodes,
+    newLeads,
+  };
 }

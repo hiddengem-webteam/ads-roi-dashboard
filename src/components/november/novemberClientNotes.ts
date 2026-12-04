@@ -12,4 +12,5 @@ export const NOVEMBER_CLIENT_NOTES: Record<string, string> = {
   'Glasscombe': 'Revenue is reported in pounds: £15,633 converted to $20,705.69 at 1.3245, the November 2026 average exchange rate.',
   'Home Base': 'Revenue is the total from the account manager\'s Guesty export ($142,949.40). The client reporting sheet\'s November figure counts those bookings twice and is being corrected.',
   'Nature Nooks': 'No booking data for November yet; ad spend is shown without revenue.',
+  'Gooseberry Lodges': 'Meta reported no retargeting purchases for November, so Retargeting counts the 4 bookings made with the VIP10 retargeting code ($1,273.96), as confirmed in the booking system. Discovery counts the 10 WELCOME10 bookings.',
 };

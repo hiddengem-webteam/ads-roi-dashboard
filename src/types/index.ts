@@ -171,4 +171,11 @@ export interface ClientData {
   pmsAnalysis: ClientPMSAnalysis | null;
   hasPMS: boolean;
   hasGHL: boolean;
+  /**
+   * Count Retargeting from the client's Retarget-type promo code uses (e.g. VIP10)
+   * instead of Meta purchase events. Set per client and month in the snapshot build,
+   * only where Meta reports no attributed purchases and the AM confirmed the code uses
+   * (Gooseberry Lodges, November 2026).
+   */
+  retargetingFromPromoCodes?: boolean;
 }

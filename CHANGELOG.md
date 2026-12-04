@@ -4,6 +4,7 @@ Dashboard-level changes. The weekly reviews keep their own log in `weekly/Projec
 
 ## 2026-12-04
 
+- **November: Gooseberry Lodges retargeting counted from VIP10 code uses (Alicia, from the PMS).** Gooseberry's Meta Purchase events carry no guest details, so Meta attributed no retargeting purchases and the Retargeting card showed $0. New opt-in `ClientData.retargetingFromPromoCodes`, set for Gooseberry in `build-november-merged-snapshot.mts`: `computeCampaignRevenue` then counts the client's Retarget-type code uses (bookings and revenue, the way Followers counts its codes) and returns `retargetingBookings`, which the summary sections, `clientMonthMetrics` and the November export now use for attributed bookings. Without the flag it equals Meta's purchase count, so no other client or month changes. Gooseberry: retargeting 4 bookings / $1,273.96 (2.41x), attributed 10 → 14 bookings and $3,146.75 → $4,420.71, blended ROAS 1.52x → 2.14x, cost per attributed booking $206.54 → $147.53. Discovery stays at the 10 WELCOME10 uses.
 - **November 2026 signed off (Shawal).** The month shows as Final (the Draft flag is removed). 4 Dec re-check: tracking sheet, AM workbooks, Meta report and CRM promo codes unchanged; Home Base ($149,582.32) and Arca ($82,095.30) took three booking amounts edited in their PMS. Still without data at sign-off: Nature Nooks, Dunya Camp, Parker Reserve, StayLuxe, Nine Pines Retreats, The Preserve (leads) and Arca (leads). November written to Pooja's `dashboard_meta_ads` for the other 38 clients.
 
 ## 2026-12-03
