@@ -1,4 +1,4 @@
-// Per-client notes for November 2026 (DRAFT), shown on each client's November
+// Per-client notes for November 2026 (signed off 2026-12-04), shown on each client's November
 // view and included in the client-reporting JSON export. Keys are canonical
 // dashboard client names. Data caveats only so far; AM notes from the tracking
 // sheet ("Launched new RT Ads" etc.) are internal and left out.

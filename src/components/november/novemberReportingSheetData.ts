@@ -4,7 +4,7 @@
 // means the revenue is deliberately not taken from the sheet: the page falls
 // back to the AM booking tab while still using the sheet's lead count.
 //
-// DRAFT. Not in this map yet: Nature Nooks (no November row).
+// Signed off 2026-12-04. Not in this map: Nature Nooks (no November row).
 // Arca Boutique Hotel is left out on purpose: its row reads $6,000 /
 // 500 leads dated 27 Nov (round placeholder figures); per Shawal 2026-12-03 its
 // revenue comes from the HG AI PMS (27 bookings, $82,095.30 re-read 4 Dec) via the snapshot. Dunya Camp has leads (481) but no revenue

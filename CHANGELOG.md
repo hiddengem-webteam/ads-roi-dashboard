@@ -2,6 +2,10 @@
 
 Dashboard-level changes. The weekly reviews keep their own log in `weekly/Project Data/CHANGELOG.md`.
 
+## 2026-12-04
+
+- **November 2026 signed off (Shawal).** The month shows as Final (the Draft flag is removed). 4 Dec re-check: tracking sheet, AM workbooks, Meta report and CRM promo codes unchanged; Home Base ($149,582.32) and Arca ($82,095.30) took three booking amounts edited in their PMS. Still without data at sign-off: Nature Nooks, Dunya Camp, Parker Reserve, StayLuxe, Nine Pines Retreats, The Preserve (leads) and Arca (leads). November written to Pooja's `dashboard_meta_ads` for the other 38 clients.
+
 ## 2026-12-03
 
 - **Client view: "Ads email analysis" and "Organic lead email analysis" removed (Shawal: "since we are not doing this").** Both sections only ever showed the empty "No GHL email-match data" state. They are gone from `PMSAnalysisSection.tsx` (with the matched-email table and types), and the dashboard no longer fetches `/data/ghl-email-matches.json`. `scripts/sync-ghl-email-matches.mts` still runs in predev/prebuild; nothing reads its output now.

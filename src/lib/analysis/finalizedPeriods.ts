@@ -36,17 +36,19 @@ export interface FinalizedPeriod {
 }
 
 export const FINALIZED_PERIODS: FinalizedPeriod[] = [
-  // DRAFT (built 2026-12-03, not signed off): seven AM workbooks + November
-  // ad-set report from the Marketing API; tracking-sheet figures for 40
-  // clients (see novemberReportingSheetData). Scope and AM cleaning pending.
+  // FINAL (signed off by Shawal 2026-12-04): seven AM workbooks + November
+  // ad-set report from the Marketing API; tracking-sheet figures, with HG AI
+  // PMS figures for Home Base, Away2PA, Cabin Collective, Arca, The Preserve,
+  // Red White & Blue and FLOHOM (see novemberReportingSheetData). Still without
+  // data at sign-off: Nature Nooks, Dunya Camp, Parker Reserve, StayLuxe,
+  // Nine Pines Retreats, The Preserve leads, Arca leads.
   {
     id: 'november-2026',
     label: 'November 2026',
     snapshot: '/data/snapshots/november-2026.json',
     sheet: NOVEMBER_REPORTING_SHEET,
     notes: NOVEMBER_CLIENT_NOTES,
-    finalizedOn: '2026-12-03',
-    draft: true,
+    finalizedOn: '2026-12-04',
   },
   // DRAFT (built 2026-11-02, not yet signed off): AM sheets + Oct Ads Manager
   // report; tracking-sheet figures partial (see octoberReportingSheetData).
