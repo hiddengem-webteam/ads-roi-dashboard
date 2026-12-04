@@ -34,6 +34,7 @@ EXPORTS = {
     '2026-08': 'weekly/Monthly ROI data/August 2026 - Client Reporting.json',
     '2026-09': 'weekly/Monthly ROI data/September 2026 - Client Reporting.json',
     '2026-10': 'weekly/Monthly ROI data/October 2026 - Client Reporting.json',
+    '2026-11': 'weekly/Monthly ROI data/November 2026 - Client Reporting.json',
 }
 # Export clientName -> Pooja's client_slug where simple slugify does not match.
 SLUG_OVERRIDES = {
@@ -79,11 +80,16 @@ def api(method, path, body=None, prefer=None):
 def r2(x, nd=2):
     return None if x is None else round(float(x), nd)
 
-def build_rows(month):
+def build_rows(month, only=None, exclude=None):
     year, mon = (int(x) for x in month.split('-'))
     exp = json.load(open(os.path.join(ROOT, EXPORTS[month])))
+    names = {c['clientName'] for c in exp['clients']}
+    for n in (only or set()) | (exclude or set()):
+        if n not in names: sys.exit(f'unknown client {n!r} (use the export clientName)')
     rows = []
     for c in exp['clients']:
+        if only and c['clientName'] not in only: continue
+        if exclude and c['clientName'] in exclude: continue
         slug = slugify(c['clientName']); camp = c['campaigns']
         f, n, rt = camp.get('followers'), camp.get('newLeads'), camp.get('retargeting')
         blended = r2(c.get('blendedRoas'))
@@ -152,10 +158,14 @@ def main():
     ap.add_argument('--preview', action='store_true'); ap.add_argument('--verify', action='store_true')
     ap.add_argument('--write', action='store_true'); ap.add_argument('--prune', action='store_true')
     ap.add_argument('--skip-new-clients', action='store_true'); ap.add_argument('--restore')
+    ap.add_argument('--only', help='comma-separated export client names to push (the rest are left alone)')
+    ap.add_argument('--exclude', help='comma-separated export client names to leave out')
     a = ap.parse_args()
     if a.restore:
         return restore(a.restore)
-    rows = build_rows(a.month)
+    split = lambda v: {x.strip() for x in v.split(',') if x.strip()} if v else None
+    if a.prune and (a.only or a.exclude): sys.exit('--prune cannot be combined with --only/--exclude')
+    rows = build_rows(a.month, split(a.only), split(a.exclude))
     out = os.path.join(ROOT, 'scratchpad', 'pooja'); os.makedirs(out, exist_ok=True)
     csvp = os.path.join(out, f'dashboard_meta_ads-{a.month}.csv')
     with open(csvp, 'w', newline='') as fh:
@@ -170,6 +180,9 @@ def main():
         db = {(r['client_slug'], r['campaign_type']): r for r in fetch_month(a.month)}
         ours = {(r['client_slug'], r['campaign_type']): r for r in rows}
         same = 0
+        if a.only or a.exclude:
+            keep = {r['client_slug'] for r in rows}
+            db = {k: v for k, v in db.items() if k[0] in keep}
         for k in sorted(set(db) | set(ours)):
             if k not in db: print('ONLY IN EXPORT', k); continue
             if k not in ours: print('ONLY IN DB    ', k, 'spend', db[k]['spend']); continue
@@ -204,7 +217,9 @@ def main():
                 inserted += 1
                 log.append(f'INSERTED {k[0]} {k[1]} (id {res[0]["id"]}) spend {r["spend"]} revenue {r["revenue"]}')
         ours = {(r['client_slug'], r['campaign_type']) for r in rows}
+        our_slugs = {r['client_slug'] for r in rows}
         for k, cur in db.items():
+            if (a.only or a.exclude) and k[0] not in our_slugs: continue
             if k not in ours:
                 if a.prune:
                     api('DELETE', f'dashboard_meta_ads?id=eq.{cur["id"]}', prefer='return=minimal')
