@@ -1936,7 +1936,7 @@
                 "discount": "10% off",
                 "purpose": "2 night min",
                 "campaignType": "Followers",
-                "uses": 3,
+                "uses": 6,
                 "revenue": 875,
                 "guests": [
                   {
@@ -1957,6 +1957,30 @@
                   },
                   {
                     "name": "Rebecca Pennoyer (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Joyce Cho (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Kimi Lai (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Kassie Wong (prior-month booking)",
                     "email": "",
                     "revenue": 0,
                     "confidence": "high",
@@ -2002,7 +2026,7 @@
                 ]
               }
             ],
-            "totalUses": 4,
+            "totalUses": 7,
             "totalRevenue": 875,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
@@ -2026,7 +2050,7 @@
             "totalRevenue": 12275,
             "avgDirectBookingValue": 1115.909090909091,
             "directBookingCount": 11,
-            "zeroRevenueCount": 3,
+            "zeroRevenueCount": 6,
             "hasSourceColumn": true
           }
         },
@@ -8344,7 +8368,7 @@
                 "discount": "10% OFF",
                 "purpose": "2-night min",
                 "campaignType": "Followers",
-                "uses": 4,
+                "uses": 21,
                 "revenue": 5021.57,
                 "guests": [
                   {
@@ -8378,6 +8402,142 @@
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
+                  },
+                  {
+                    "name": "James Shaffer (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Stephen Drew (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Ira Raynor (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Rosemarie Wilson (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Holly Groce (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Rich Kaiser (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Doug Brann (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Christopher Maritato (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Kaye Ward (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Anna Moorman (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Susan Ramsey (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Jimmy Bradley (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Katie Boley (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Kurt Leopard (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Joshua Fouts (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "L. Mark Hodges (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Sandra Savage (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
                   }
                 ]
               },
@@ -8391,7 +8551,7 @@
                 "guests": []
               }
             ],
-            "totalUses": 4,
+            "totalUses": 21,
             "totalRevenue": 5021.57,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
@@ -8415,7 +8575,7 @@
             "totalRevenue": 55595.57,
             "avgDirectBookingValue": 1463.0413157894736,
             "directBookingCount": 38,
-            "zeroRevenueCount": 0,
+            "zeroRevenueCount": 21,
             "hasSourceColumn": true
           }
         },
@@ -8464,7 +8624,7 @@
                 "discount": "10% OFF",
                 "purpose": "New leads (CRM)",
                 "campaignType": "Followers",
-                "uses": 1,
+                "uses": 15,
                 "revenue": 650,
                 "guests": [
                   {
@@ -8474,6 +8634,118 @@
                     "confidence": "high",
                     "confidenceReason": "Explicit code in PMS",
                     "isZeroRevenue": false
+                  },
+                  {
+                    "name": "Jillian Nimblett (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Kara Canfield (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Vickie Venable (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Jonamae Takai (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Joshua Cruz (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Jillian Reyes (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Johan Edvinsson (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Mabel Rodriguez (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Mahsa Karavan (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Kathryn Arani (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Matthew Richmond (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Agustin Perez (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Athena Seegert (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
+                  },
+                  {
+                    "name": "Mirre Bakels (prior-month booking)",
+                    "email": "",
+                    "revenue": 0,
+                    "confidence": "high",
+                    "confidenceReason": "Explicit code in PMS",
+                    "isZeroRevenue": true
                   }
                 ]
               },
@@ -8487,7 +8759,7 @@
                 "guests": []
               }
             ],
-            "totalUses": 1,
+            "totalUses": 15,
             "totalRevenue": 650,
             "unrecognizedCodes": [],
             "missingFromPromoSheet": false,
@@ -8511,7 +8783,7 @@
             "totalRevenue": 20829.81,
             "avgDirectBookingValue": 718.2693103448277,
             "directBookingCount": 29,
-            "zeroRevenueCount": 0,
+            "zeroRevenueCount": 14,
             "hasSourceColumn": true
           }
         },
@@ -8822,6 +9094,6 @@
         "details": "Upload a GHL export for this client to enable Instagram and Facebook lead analysis."
       }
     ],
-    "lastProcessed": "2026-12-04T17:12:48.046Z"
+    "lastProcessed": "2026-12-04T17:15:38.466Z"
   }
 }

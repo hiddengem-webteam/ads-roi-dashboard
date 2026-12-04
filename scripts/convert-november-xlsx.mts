@@ -417,7 +417,11 @@ function sunapee(ws: ExcelJS.Worksheet, c: Collector): void {
 // Clients whose package-use list (by stay night) counts as code uses for guests
 // who booked in an earlier month (Shawal, 4 Dec 2026: CGG's "Welcome Offer (10%)"
 // lines are the WELCOME10 offer).
-const PACKAGE_PRIOR_USES = new Set<string>(['Columbia Gorge Getaways']);
+const PACKAGE_PRIOR_USES = new Set<string>(['Columbia Gorge Getaways', 'Tuxedo Falls', 'Walden Retreats']);
+// Count every reservation on the list, even when its stay lines all fall in a
+// later month (Shawal, 4 Dec: CGG's December-stay guests "made the booking in
+// Nov"; the tab's November bookings table does not list them).
+const PACKAGE_COUNT_ALL_LISTED = new Set<string>(['Columbia Gorge Getaways']);
 
 function resnexusWithPackages(ws: ExcelJS.Worksheet, c: Collector): void {
   const main = readTable(ws, { to: 24 });
@@ -454,7 +458,7 @@ function resnexusWithPackages(ws: ExcelJS.Worksheet, c: Collector): void {
     for (const [res, code] of pkgs) {
       if (matchedRes.has(res)) continue;
       const lines = pkgRows.filter((p) => p.res === res);
-      if (!lines.some((p) => p.date.startsWith(MONTH))) continue;
+      if (!PACKAGE_COUNT_ALL_LISTED.has(c.client) && !lines.some((p) => p.date.startsWith(MONTH))) continue;
       if (c.add({ guest: lines[0].name + ' (prior-month booking)', revenue: 0, code, ref: res }, { keepZero: true, requireMonth: false })) priorUses++;
     }
   }
@@ -468,23 +472,37 @@ function resnexusWithPackages(ws: ExcelJS.Worksheet, c: Collector): void {
 function walden(ws: ExcelJS.Worksheet, c: Collector): void {
   const t = readTable(ws, { to: 9 });
   const byName = new Map<string, string>();
+  const listNames = new Map<string, { name: string; dates: string[] }>();
   const other = new Set<string>();
   for (const row of t.rows) {
     const a = str(row.at(1)), name = str(row.at(3)), det = str(row.at(4));
     if (!/^\d{5,}$/.test(a) || !det) continue;
-    if (/subscriber discount/i.test(det)) byName.set(normName(name), 'WELCOME10');
+    if (/subscriber discount/i.test(det)) {
+      byName.set(normName(name), 'WELCOME10');
+      const e = listNames.get(normName(name)) ?? { name, dates: [] }; e.dates.push(isoDate(row.at(2))); listNames.set(normName(name), e);
+    }
     else other.add(det.replace(/^Package:\s*/i, '').slice(0, 30));
   }
   let matched = 0;
+  const matchedNames = new Set<string>();
   for (const row of t.rows) {
     const first = str(row.get('first name'));
     if (!first || /^\d/.test(first) || first.toLowerCase() === 'res#') continue;
     const guest = `${first} ${str(row.get('last name'))}`.trim();
     const key = [normName(guest), str(row.get('start date')), str(row.get('reserved on')), str(row.get('reservation total'))].join('|');
     const code = byName.get(normName(guest)) ?? '';
-    if (c.add({ guest, email: str(row.get('email')), revenue: num(row.get('reservation total')), date: isoDate(row.get('reserved on')), code }, { dedupeKey: key }) && code) matched++;
+    if (c.add({ guest, email: str(row.get('email')), revenue: num(row.get('reservation total')), date: isoDate(row.get('reserved on')), code }, { dedupeKey: key }) && code) { matched++; matchedNames.add(normName(guest)); }
   }
-  c.notes.push(`package-use list: ${byName.size} guests with "Walden Subscriber Discount" (= WELCOME10 in October's export), ${matched} matched a November booking by name; other packages: ${[...other].join('; ')}`);
+  // November stays booked earlier: $0 code uses (rule shared with CGG / Tuxedo)
+  let priorUses = 0;
+  if (PACKAGE_PRIOR_USES.has(c.client)) {
+    for (const [k, e] of listNames) {
+      if (matchedNames.has(k)) continue;
+      if (!PACKAGE_COUNT_ALL_LISTED.has(c.client) && !e.dates.some((d) => d.startsWith(MONTH))) continue;
+      if (c.add({ guest: e.name + ' (prior-month booking)', revenue: 0, code: 'WELCOME10' }, { keepZero: true, requireMonth: false })) priorUses++;
+    }
+  }
+  c.notes.push(`package-use list: ${byName.size} guests with "Walden Subscriber Discount" (= WELCOME10 in October's export), ${matched} matched a November booking by name, ${priorUses} November stays booked earlier added as $0 code uses; other packages: ${[...other].join('; ')}`);
 }
 
 /** OwnerRez line-item ledger: one booking = all lines with the same Booking #. */
